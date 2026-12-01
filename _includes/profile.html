@@ -1,0 +1,52 @@
+{% assign p = site.data.profile %}
+{% assign email = p.email | split: "@" %}
+<section id="about" class="card profile" aria-label="About">
+  <div class="p-head">
+    <h1 class="name">{{ p.name }}{% if p.name_zh and p.name_zh != "" %}<span class="han" lang="zh-CN">{{ p.name_zh }}</span>{% endif %}</h1>
+    {% if p.role and p.role != "" %}<p class="role">{{ p.role | escape }}</p>{% endif %}
+    {% if p.affiliations.first %}
+    <ul class="affils">
+      {% for a in p.affiliations %}{% assign item = a %}
+      <li>{% include logo.html %}<span>{% if a.url and a.url != "" %}<a class="plain-link" href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.note and a.note != "" %} <span class="affil-note">{{ a.note }}</span>{% endif %}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if p.status and p.status != "" %}<p class="status"><span class="status-dot" aria-hidden="true"></span>{{ p.status | escape }}</p>{% endif %}
+  </div>
+
+  <figure class="p-photo">
+    <span class="photo">
+      {% if p.photo and p.photo != "" %}<img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}">{% else %}<svg viewBox="0 0 160 200" role="img" aria-label="Portrait placeholder"><defs><linearGradient id="ph-grad" x1="0" y1="0" x2="0" y2="1"><stop class="ph-s1" offset="0"/><stop class="ph-s2" offset="1"/></linearGradient></defs><rect width="160" height="200" fill="url(#ph-grad)"/><circle class="ph-fig" cx="80" cy="86" r="30"/><path class="ph-fig" d="M24 200c4-42 26-62 56-62s52 20 56 62z"/></svg>{% endif %}
+    </span>
+    {% if p.location and p.location != "" %}<figcaption>{{ site.data.icons.pin }}{{ p.location }}</figcaption>{% endif %}
+  </figure>
+
+  <div class="p-body">
+    {% if p.lead and p.lead != "" %}<p class="lead">{{ p.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    {% if p.bio and p.bio != "" %}<p>{{ p.bio | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+  </div>
+
+  {% if p.interests.first %}
+  <div class="p-focus">
+    <h2 class="focus-title">Research interests</h2>
+    <ul class="focus focus-{{ p.interests.size }}">
+      {% for it in p.interests %}
+      <li><span class="focus-icon" aria-hidden="true">{% if site.data.icons[it.icon] %}{{ site.data.icons[it.icon] }}{% else %}{{ site.data.icons.spark }}{% endif %}</span><div><strong>{{ it.title }}</strong><span class="focus-desc">{{ it.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="p-links">
+    {% if p.email and p.email != "" %}
+    <span class="chip email-chip">
+      <a class="js-email" data-u="{{ email[0] }}" data-d="{{ email[1] }}" href="#contact">{{ site.data.icons.mail }}<span class="email-text">{{ email[0] }}(at){{ email[1] }}</span></a>
+      <button class="mini-btn" type="button" data-copy-email aria-label="Copy email address" title="Copy email address">{{ site.data.icons.copy }}</button>
+    </span>
+    {% endif %}
+    {% for l in p.links %}{% if l.url and l.url != "" %}
+    <a class="chip" href="{{ l.url }}">{% if site.data.icons[l.icon] %}{{ site.data.icons[l.icon] }}{% else %}{{ site.data.icons.link }}{% endif %}{{ l.label }}</a>
+    {% endif %}{% endfor %}
+    {% if p.cv and p.cv != "" %}<a class="chip" href="{{ p.cv | relative_url }}">{{ site.data.icons.file }}CV</a>{% endif %}
+  </div>
+</section>

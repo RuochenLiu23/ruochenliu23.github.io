@@ -1,0 +1,9 @@
+<li class="tl-item{% if item.current %} is-current{% endif %}">
+  <span class="tl-when">{{ item.when | escape | replace: ' 20', '&nbsp;20' | replace: 'present', '<b>present</b>' }}</span>
+  <span class="tl-node">{% include logo.html %}</span>
+  <div>
+    <div class="tl-name">{% if item.url and item.url != "" %}<a class="plain-link" href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</div>
+    {% if item.role and item.role != "" %}<div class="tl-role">{{ item.role | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endif %}
+    {% for n in item.notes %}<div class="tl-note">{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: ' / ', '&nbsp;/&nbsp;' }}</div>{% endfor %}
+  </div>
+</li>

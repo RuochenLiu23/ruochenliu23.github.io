@@ -1,0 +1,68 @@
+# ============================================================
+#  页面顶部：名字、简介、研究方向、链接、页尾联系方式。
+#  引号里的文字可以用 Markdown：
+#    [链接文字](https://...)   **加粗**   *斜体*
+#  某一项不想显示，就把它改成空引号 ""
+# ============================================================
+
+name: "Ruochen Liu"            # 论文作者列表里会自动加粗和这里一样的名字
+name_zh: ""                     # 中文名，例如 "张三"；留空不显示
+role: "Final-year BEng student in Computer Science and Electronic Engineering"
+status: "Graduating in June 2027"            # 带绿点的小标签；留空不显示
+location: "Liverpool, UK"                    # 照片下方的城市
+photo: ""                       # 照片上传到 images/ 后写 "/images/photo.jpg"；留空显示占位图
+
+email: "sgrliu18@liverpool.ac.uk"
+cv: ""                          # 简历 PDF 上传到 files/ 后写 "/files/CV_Ruochen_Liu.pdf"；留空不显示 CV 按钮
+
+# 名字下方的单位。logo 填图片路径（如 "/images/logos/liverpool.png"）；
+# 不填图片时显示一个带 logo_text 字母的彩色小方块
+affiliations:
+  - name: "University of Liverpool"
+    url: "https://www.liverpool.ac.uk/"
+    logo: ""
+    logo_text: "L"
+    logo_color: "#1F3A68"
+  - name: "Stony Brook University"
+    note: "(research intern)"
+    url: ""
+    logo: ""
+    logo_text: "S"
+    logo_color: "#990000"
+
+# 大字号的一句话研究概括
+lead: "I learn structure-aware, semantically meaningful representations from images, multimodal data and signals, aiming for trustworthy AI in healthcare."
+
+# 简介（可以加链接）
+bio: "I am a final-year BEng student at the [University of Liverpool](https://www.liverpool.ac.uk/), where my dissertation with [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng) explores a pathology world model with latent reasoning, optimized through reinforcement learning. I am also a research intern with [Dr. Chenyu You](https://chenyuyou.me/index.html) at Stony Brook University. Before Liverpool, I studied Digital Media Technology at [Xi'an Jiaotong-Liverpool University](https://www.xjtlu.edu.cn/). I have worked on pathology image analysis with [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) and [Prof. Wei Lou](https://lewislou.github.io/), and I care most about robustness, efficiency and interpretability."
+
+# 研究方向。icon 可选：eye | venn | wave | chat | scan | spark
+interests:
+  - icon: eye
+    title: "Computer vision"
+    text: "Structure-aware detection and segmentation of small, densely packed objects such as cells."
+  - icon: venn
+    title: "Multimodal learning"
+    text: "Grounded translation between pathology images, spatial transcriptomics and gene expression."
+  - icon: wave
+    title: "Signal modeling"
+    text: "Learned, interpretable tokenization for medical time series."
+  - icon: chat
+    title: "LLMs and reinforcement learning"
+    text: "Pathology world models with latent reasoning, optimized through reinforcement learning."
+
+# 简介下方和页尾的链接按钮。url 填上才会显示
+# icon 可选：scholar | code | linkedin | orcid | link
+links:
+  - label: "Google Scholar"
+    icon: scholar
+    url: ""
+  - label: "GitHub"
+    icon: code
+    url: ""
+
+# 页面底部的 "Get in touch"
+contact:
+  heading: "Get in touch"
+  text: "I'm always happy to talk about research and potential collaborations. Email is the fastest way to reach me."
+  address: "Liverpool, United Kingdom"

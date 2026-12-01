@@ -1,0 +1,16 @@
+{% assign groups = site.data.news | group_by: "year" %}
+<section id="news" class="card" aria-labelledby="news-title">
+  <div class="card-head"><h2 id="news-title" class="card-title">News</h2></div>
+  <div class="news" data-news data-visible="{{ site.news_visible | default: 6 }}">
+    {% for g in groups %}
+    <div class="news-year">
+      <h3 class="news-y">{{ g.name }}</h3>
+      <ul class="news-list">
+        {% for n in g.items %}<li><span>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% if n.date and n.date != "" %}<time>{{ n.date }}</time>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="more-row"><button class="more-btn" type="button" data-news-toggle aria-expanded="false" hidden>Show more</button></div>
+</section>

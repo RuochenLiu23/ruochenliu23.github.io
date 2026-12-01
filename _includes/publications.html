@@ -1,0 +1,45 @@
+{% assign me = site.data.profile.name %}
+{% assign has_eq = false %}{% assign has_corr = false %}
+{% for pub in site.data.publications %}{% for a in pub.authors %}{% if a contains '*' %}{% assign has_eq = true %}{% endif %}{% if a contains '#' %}{% assign has_corr = true %}{% endif %}{% endfor %}{% endfor %}
+<section id="publications" class="card pubs-card" aria-labelledby="pubs-title">
+  <div class="card-head">
+    <h2 id="pubs-title" class="card-title">Publications</h2>
+    <div class="filters" role="group" aria-label="Filter publications">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+      <button class="filter" type="button" data-filter="first" aria-pressed="false">First author <span class="count"></span></button>
+      <button class="filter" type="button" data-filter="conference" aria-pressed="false">Conference <span class="count"></span></button>
+      <button class="filter" type="button" data-filter="journal" aria-pressed="false">Journal <span class="count"></span></button>
+      <button class="filter" type="button" data-filter="review" aria-pressed="false">Under review <span class="count"></span></button>
+      <button class="filter" type="button" data-filter="preprint" aria-pressed="false">Preprint <span class="count"></span></button>
+    </div>
+  </div>
+  {% if has_eq or has_corr %}<p class="pub-legend">{% if has_eq %}<sup>*</sup>&#8202;Equal contribution{% endif %}{% if has_eq and has_corr %}, {% endif %}{% if has_corr %}<sup>#</sup>&#8202;corresponding author{% endif %}.</p>{% endif %}
+  <p class="sr-only" id="pub-status" role="status" aria-live="polite"></p>
+
+  <div class="pubs">
+    {% for pub in site.data.publications %}
+    <article class="pub" data-type="{{ pub.type | default: 'conference' }}"{% if pub.first %} data-first{% endif %}>
+      <button class="pub-thumb" type="button" aria-label="Enlarge figure">
+        {% if pub.image and pub.image != "" %}<img src="{{ pub.image | relative_url }}" alt="Figure for {{ pub.title | escape }}" loading="lazy">{% else %}<span class="cover" data-seed="{{ pub.id }}"></span>{% endif %}
+        <span class="zoom-hint" aria-hidden="true">{{ site.data.icons.zoom }}</span>
+      </button>
+      <div class="pub-body">
+        <h3 class="pub-title">{% if pub.url and pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title | escape }}</a>{% else %}{{ pub.title | escape }}{% endif %}</h3>
+        <ul class="pub-authors">{% for a in pub.authors %}{% assign clean = a | remove: '*' | remove: '#' | strip %}<li{% if clean == me %} class="me"{% elsif clean == 'et al.' %} class="etal"{% endif %}>{{ clean | escape }}{% if a contains '*' %}<sup>*</sup>{% endif %}{% if a contains '#' %}<sup>#</sup>{% endif %}</li>{% endfor %}</ul>
+        <p class="pub-venue"><span class="venue">{{ pub.venue | escape }}</span>{% if pub.badge and pub.badge != "" %}<span class="pill pill-{{ pub.badge_style | default: 'hot' }}">{{ pub.badge | escape }}</span>{% endif %}{% if pub.meta and pub.meta != "" %}<span class="venue-meta">{{ pub.meta | escape }}</span>{% endif %}</p>
+        {% if pub.tldr and pub.tldr != "" %}<p class="pub-tldr">{{ pub.tldr | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+        <div class="pub-links">
+          {% for l in pub.links %}{% if l.url and l.url != "" %}<a class="pub-link" href="{{ l.url }}">{{ l.label | escape }}</a>{% endif %}{% endfor %}
+          {% if pub.bibtex and pub.bibtex != "" %}<button class="pub-link" type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-{{ pub.id }}">BibTeX</button>{% endif %}
+        </div>
+        {% if pub.bibtex and pub.bibtex != "" %}
+        <div class="bibtex" id="bib-{{ pub.id }}" hidden>
+<pre><code>{{ pub.bibtex | strip | escape }}</code></pre>
+          <button class="mini-btn" type="button" data-bib-copy aria-label="Copy BibTeX" title="Copy BibTeX">{{ site.data.icons.copy }}</button>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

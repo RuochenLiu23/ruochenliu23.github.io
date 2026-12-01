@@ -1,0 +1,12 @@
+# ============================================================
+#  奖学金 / 奖项（页面底部左栏）。最新的写在最上面。
+# ============================================================
+
+- when: "Sep 2025"
+  text: "Excellence Scholarship (GBP 14,590)"
+
+- when: "Aug 2024"
+  text: "Continuing Academic Merit Scholarship (RMB 22,000)"
+
+- when: "Sep 2023"
+  text: "Second-Class Admission Scholarship (RMB 22,000)"

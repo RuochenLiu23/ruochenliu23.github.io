@@ -1,0 +1,45 @@
+# ============================================================
+#  新闻。最新的写在最上面，按 year 自动分组。
+#  text 里可以用 **加粗** 和 [链接](https://...)
+#  想显示具体日期，就加一行 date，例如   date: "Oct 12"
+#  默认显示的条数在 _config.yml 的 news_visible 里改
+# ============================================================
+
+- year: 2026
+  text: "Joined **PuzzleLogic** (Singapore) as a research intern, working on multimodal large language models for pathology."
+
+- year: 2026
+  text: "Started a research internship with [Dr. Chenyu You](https://chenyuyou.me/index.html) at **Stony Brook University**."
+
+- year: 2026
+  text: "Began a collaboration with **Amazon** (China) on medical retrieval-augmented generation."
+
+- year: 2026
+  text: "Path2ST was accepted to **ACM MM 2026**."
+
+- year: 2026
+  text: "Our COSAS 2024 challenge paper was published in **Medical Image Analysis**."
+
+- year: 2026
+  text: "Direction-Guided Watershed was accepted to **ISBI 2026** as an oral presentation."
+
+- year: 2025
+  text: "Moved to the **University of Liverpool** to study Computer Science and Electronic Engineering, with an Excellence Scholarship."
+
+- year: 2025
+  text: "CellMamba was accepted to **BMVC 2025**."
+
+- year: 2025
+  text: "Our cross-organ domain generalization paper was accepted to **ISBI 2025** as an oral presentation."
+
+- year: 2024
+  text: "Co-organized the [MICCAI COSAS 2024 Challenge](https://cosas.grand-challenge.org/organizers/)."
+
+- year: 2024
+  text: "Received the Continuing Academic Merit Scholarship."
+
+- year: 2024
+  text: "Became an Undergraduate Research Fellow with [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) at XJTLU."
+
+- year: 2024
+  text: "Our domain generalization benchmark for histopathology was accepted to **ICBIP 2024** as an oral presentation."

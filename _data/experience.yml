@@ -1,0 +1,41 @@
+# ============================================================
+#  研究 / 实习经历（时间线右栏）。最新的写在最上面。
+#  格式和 education.yml 一样；current: true 表示正在进行
+# ============================================================
+
+- when: "Oct 2026 – present"
+  current: true
+  name: "PuzzleLogic Pte Ltd, Singapore"
+  logo: ""
+  logo_text: "P"
+  logo_color: "#0F6B5C"
+  role: "Research Intern, multimodal LLMs for pathology"
+
+- when: "Jun 2026 – present"
+  current: true
+  name: "Stony Brook University"
+  logo: ""
+  logo_text: "S"
+  logo_color: "#990000"
+  role: "Research Intern, advised by [Dr. Chenyu You](https://chenyuyou.me/index.html)"
+
+- when: "Jun – Sep 2026"
+  name: "Amazon, China"
+  logo: ""
+  logo_text: "A"
+  logo_color: "#2B3542"
+  role: "Collaborative project on medical retrieval-augmented generation"
+
+- when: "Jan – May 2026"
+  name: "Zhejiang Normal University"
+  logo: ""
+  logo_text: "Z"
+  logo_color: "#0E7490"
+  role: "Spatial transcriptomics project, advised by [Prof. Wei Lou](https://lewislou.github.io/)"
+
+- when: "Jul 2024 – Apr 2026"
+  name: "Xi'an Jiaotong-Liverpool University"
+  logo: ""
+  logo_text: "X"
+  logo_color: "#4B2E83"
+  role: "Undergraduate Research Fellow, advised by [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/)"
