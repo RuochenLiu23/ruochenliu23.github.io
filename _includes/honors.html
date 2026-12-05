@@ -1,0 +1,22 @@
+{% if site.data.awards.first or site.data.service.first %}
+<section id="honors" class="card duo" aria-label="Awards, service and talks">
+  {% if site.data.awards.first %}
+  <div>
+    <h2 class="duo-title">Awards &amp; Scholarships</h2>
+    <ul class="dated">
+      {% for x in site.data.awards %}<li><span class="when">{{ x.when | escape }}</span><span>{{ x.text | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: 'GBP ', 'GBP&nbsp;' | replace: 'RMB ', 'RMB&nbsp;' | replace: 'USD ', 'USD&nbsp;' | replace: 'EUR ', 'EUR&nbsp;' }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% if site.data.service.first %}
+  <div>
+    <h2 class="duo-title">Service &amp; Talks</h2>
+    <ul class="dated">
+      {% for x in site.data.service %}<li><span class="when">{{ x.when | escape }}</span><span>{{ x.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endif %}

@@ -1,0 +1,16 @@
+# ============================================================
+#  学术服务 / 报告（页面底部右栏）。最新的写在最上面。
+#  text 里可以用 [链接](https://...)
+# ============================================================
+
+- when: "2026"
+  text: "Oral presentation, ISBI 2026"
+
+- when: "2025"
+  text: "Oral presentation, ISBI 2025"
+
+- when: "2024"
+  text: "Co-organizer, [MICCAI COSAS 2024 Challenge](https://cosas.grand-challenge.org/organizers/)"
+
+- when: "2024"
+  text: "Oral presentation, ICBIP 2024"

@@ -1,0 +1,29 @@
+{% assign p = site.data.profile %}
+{% assign email = p.email | split: "@" %}
+<section id="about" class="card xprofile{% if p.photo and p.photo != "" %} has-photo{% endif %}" aria-label="About">
+  <div class="xp-text">
+    <h1 class="xp-name">{{ p.name }}{% if p.name_zh and p.name_zh != "" %}<span class="han" lang="zh-CN">{{ p.name_zh }}</span>{% endif %}</h1>
+    {% if p.positions.first %}
+    <div class="xp-pos">
+      {% for x in p.positions %}<div>{% if x.logo and x.logo != "" %}<img class="xp-logo" src="{{ x.logo | relative_url }}" alt="" aria-hidden="true">{% endif %}{{ x.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="xp-bio x-big">
+      {% for para in p.bio %}<p>{{ para | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if p.photo and p.photo != "" %}
+  <div class="xp-photo"><img src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name }}"></div>
+  {% endif %}
+
+  <div class="xp-links">
+    {% if p.email and p.email != "" %}<a class="js-email" data-u="{{ email[0] }}" data-d="{{ email[1] }}" href="#contact" title="{{ email[0] }}(at){{ email[1] }}">{{ site.data.icons.mail }}Email</a>{% endif %}
+    {% for l in p.links %}{% if l.url and l.url != "" %}
+    <a href="{{ l.url }}">{% if site.data.icons[l.icon] %}{{ site.data.icons[l.icon] }}{% else %}{{ site.data.icons.link }}{% endif %}{{ l.label }}</a>
+    {% endif %}{% endfor %}
+    {% if p.cv and p.cv != "" %}<a href="{{ p.cv | relative_url }}">{{ site.data.icons.file }}CV</a>{% endif %}
+  </div>
+</section>

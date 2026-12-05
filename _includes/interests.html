@@ -1,0 +1,13 @@
+{% assign p = site.data.profile %}
+{% if p.interests.first %}
+<section id="research" class="card xcard" aria-labelledby="ri-title">
+  <h2 class="xh" id="ri-title">Research Interests</h2>
+  <div class="x-big">
+    {% if p.interests_intro and p.interests_intro != "" %}<p class="ri-intro">{{ p.interests_intro | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    <ol class="ri-list">
+      {% for it in p.interests %}<li><strong>{{ it.title }}</strong>{% if it.text and it.text != "" %} – {{ it.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

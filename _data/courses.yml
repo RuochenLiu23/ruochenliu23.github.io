@@ -1,0 +1,15 @@
+# ============================================================
+#  网课（显示在 Education 下方的 Online Courses）。整个文件清空就不显示这一块。
+# ============================================================
+
+- when: "2025"
+  name: "Machine Learning in Bioengineering, Imperial College London"
+  grade: "A+"
+
+- when: "2024 – 25"
+  name: "Artificial Intelligence Foundations, Imperial College London"
+  grade: "A+"
+
+- when: "2024"
+  name: "Machine Learning for Computer Vision, University of Oxford"
+  grade: "A+"

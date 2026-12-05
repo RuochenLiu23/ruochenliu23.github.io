@@ -1,0 +1,28 @@
+# ============================================================
+#  教育经历（Education 左栏）。最新的写在最上面。
+#  when 显示在右下角；role 是学位；notes 每条一行，可以用 Markdown 链接
+#  logo 可选：校徽图片上传到 images/logos/ 后写路径，显示在学校名左边
+#  （current / logo_text / logo_color 只在旧的时间线样式里用到，现在可以不管）
+# ============================================================
+
+- when: "Sep 2025 – present"
+  current: true
+  name: "University of Liverpool"
+  url: "https://www.liverpool.ac.uk/"
+  logo: ""
+  logo_text: "L"
+  logo_color: "#1F3A68"
+  role: "BEng (Hons) in Computer Science and Electronic Engineering"
+  notes:
+    - "GPA 4.00 / 4.00, expected June 2027"
+    - "Dissertation advised by [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng)"
+
+- when: "Sep 2023 – Jun 2025"
+  name: "Xi'an Jiaotong-Liverpool University"
+  url: "https://www.xjtlu.edu.cn/"
+  logo: ""
+  logo_text: "X"
+  logo_color: "#4B2E83"
+  role: "BEng (Hons) in Digital Media Technology"
+  notes:
+    - "GPA 3.86 / 4.00 (top 5%), major GPA 3.94 / 4.00"

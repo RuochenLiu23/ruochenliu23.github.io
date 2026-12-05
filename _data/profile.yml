@@ -1,0 +1,52 @@
+# ============================================================
+#  页面顶部：名字、身份、简介、Research Interests、链接、页尾联系方式。
+#  引号里的文字可以用 Markdown：
+#    [链接文字](https://...)   **加粗**   *斜体*
+#  某一项不想显示，就把它改成空引号 ""
+# ============================================================
+
+name: "Ruochen Liu"            # 论文作者列表里会自动加粗和这里一样的名字
+name_zh: ""                     # 中文名，例如 "张三"；留空不显示
+photo: ""                       # 照片上传到 images/ 后写 "/images/photo.jpg"；留空不显示照片
+
+email: "sgrliu18@liverpool.ac.uk"
+cv: ""                          # 简历 PDF 上传到 files/ 后写 "/files/CV_Ruochen_Liu.pdf"；留空不显示 CV 链接
+
+# 名字下方的几行身份，一行一个 "- text:"
+# logo 可选：校徽图片上传到 images/logos/ 后写 logo: "/images/logos/liverpool.png"
+positions:
+  - text: "Final-year BEng Student, Computer Science and Electronic Engineering"
+  - text: "University of Liverpool"
+  - text: "Research Intern, Stony Brook University"
+
+# 简介：每一段是一个 "- "，可以用 [链接文字](网址) 和 **加粗**
+bio:
+  - "I am a final-year undergraduate student in Computer Science and Electronic Engineering at the [University of Liverpool](https://www.liverpool.ac.uk/), where I am working on my dissertation with [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng)."
+  - "I am currently a research intern with [Dr. Chenyu You](https://chenyuyou.me/index.html) at Stony Brook University and at PuzzleLogic, Singapore. Before Liverpool, I studied Digital Media Technology at [Xi'an Jiaotong-Liverpool University](https://www.xjtlu.edu.cn/), where I worked with [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/). I have also worked with [Prof. Wei Lou](https://lewislou.github.io/) at Zhejiang Normal University."
+
+# Research Interests 一栏（在简介下面、Education 上面）
+# interests_intro 是列表上面那句话；interests 每个 "- title:" 是编号列表里的一条，可以增删
+interests_intro: "I am interested in learning structure-aware, semantically meaningful representations, with a focus on robust, efficient, and interpretable AI for real-world healthcare. In particular:"
+interests:
+  - title: "Computer Vision for Computational Pathology"
+    text: "Structure-aware cell detection and instance segmentation, and domain generalization across organs and scanners."
+  - title: "Multimodal Learning and Signal Modeling"
+    text: "Cross-modal translation between histology images and spatial transcriptomics, and representation learning for medical signals."
+  - title: "Large Language Models and Reinforcement Learning"
+    text: "Multimodal LLMs for pathology, and world models that reason in latent space with rollouts optimized by reinforcement learning."
+
+# 简介下方（Email 旁边）和页尾的链接。url 填上才会显示
+# icon 可选：scholar | code | linkedin | orcid | link
+links:
+  - label: "Google Scholar"
+    icon: scholar
+    url: "https://scholar.google.com/citations?user=W25rVOkAAAAJ"
+  - label: "GitHub"
+    icon: code
+    url: ""
+
+# 页面底部的 "Get in touch"
+contact:
+  heading: "Get in touch"
+  text: "I'm always happy to talk about research and potential collaborations. Email is the fastest way to reach me."
+  address: "Liverpool, United Kingdom"

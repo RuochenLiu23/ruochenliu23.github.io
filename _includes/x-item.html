@@ -1,0 +1,13 @@
+<li class="xi">
+  {% if item.logo and item.logo != "" %}<img class="xi-logo" src="{{ item.logo | relative_url }}" alt="" aria-hidden="true">{% endif %}
+  <div class="xi-body">
+    <div class="xi-name">{% if item.url and item.url != "" %}<a class="plain-link" href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</div>
+    <div class="xi-meta">
+      <div class="xi-desc">
+        {% if item.role and item.role != "" %}<div>{{ item.role | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endif %}
+        {% for n in item.notes %}<div>{{ n | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>{% endfor %}
+      </div>
+      {% if item.when and item.when != "" %}<em class="xi-when">{{ item.when | escape }}</em>{% endif %}
+    </div>
+  </div>
+</li>

@@ -1,0 +1,21 @@
+<section class="card xcard xedu" aria-label="Education and experience">
+  <div>
+    <h2 class="xh">Education</h2>
+    <ul class="xlist">
+      {% for e in site.data.education %}{% assign item = e %}{% include x-item.html %}{% endfor %}
+    </ul>
+    {% if site.data.courses.first %}
+    <h3 class="xh xh-sub">Online Courses</h3>
+    <ul class="xdated">
+      {% for c in site.data.courses %}<li><span>{{ c.name | escape }}{% if c.grade and c.grade != "" %} ({{ c.grade | escape }}){% endif %}</span><em>{{ c.when | escape }}</em></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  <div>
+    <h2 class="xh">Experience</h2>
+    <ul class="xlist">
+      {% for e in site.data.experience %}{% assign item = e %}{% include x-item.html %}{% endfor %}
+    </ul>
+  </div>
+</section>
