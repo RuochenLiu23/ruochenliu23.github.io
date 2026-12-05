@@ -1,22 +1,19 @@
-# ============================================================
-#  网站设置。个人内容都在 _data/ 文件夹里。
-#  改完点 Commit，GitHub 会在几分钟内自动重新生成网页。
-# ============================================================
+# 网站设置（一般不需要改）
+# 个人信息在 _data/profile.yml，论文在 _publications/，新闻在 _news/
+#
+# Built on the academic-homepage template by Shitong Luo (MIT License):
+# https://github.com/luost26/academic-homepage
 
-title: "Ruochen Liu | Homepage"
-description: "Ruochen Liu is a final-year BEng student in Computer Science and Electronic Engineering at the University of Liverpool, working on computer vision, multimodal learning and signal modeling for healthcare."
-lang: en
-
-# 页尾主题：sky（纸飞机）| space（卫星）| ai（注意力连线）
-footer_scene: sky
-# 是否在页尾显示 Sky / Space / AI 切换按钮。选定主题后改成 false
-scene_switcher: true
-
-# 新闻默认显示几条，其余折叠在 "Show more" 里
-news_visible: 6
-
-# 用户主页（用户名.github.io）保持为空
+# 用户主页（仓库名是 用户名.github.io）保持为空
 baseurl: ""
+
+markdown: kramdown
+plugins:
+  - jekyll-email-protect
+
+collections:
+  - publications
+  - news
 
 # 不发布到网站上的文件
 exclude:
@@ -24,3 +21,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - .bundle
