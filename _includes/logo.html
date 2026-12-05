@@ -1,1 +1,0 @@
-{% if item.logo and item.logo != "" %}<img class="logo logo-img" src="{{ item.logo | relative_url }}" alt="" aria-hidden="true">{% else %}<span class="logo" style="--c:{{ item.logo_color | default: '#1F3A68' }}" aria-hidden="true">{{ item.logo_text }}</span>{% endif %}
