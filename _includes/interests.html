@@ -1,14 +1,25 @@
 {% assign p = site.data.profile %}
-{% if p.interests.first %}
+{% if p.interests_intro or p.interests.first %}
 <section id="research" class="card xcard" aria-labelledby="ri-title">
   <h2 class="xh" id="ri-title">Research Interests</h2>
   <div class="x-big">
-    {%- comment %} [[keyword]] becomes a blue bold keyword; **word** is plain bold; (1) (2) stay on the same line as the next word {% endcomment %}
+    {%- comment %} [[keyword]] becomes a blue bold keyword; **word** is plain bold {% endcomment %}
     {% if p.interests_intro and p.interests_intro != "" %}<p class="ri-intro">{{ p.interests_intro | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
-    <ol class="ri-list">
-      {% for it in p.interests %}<li><strong>{{ it.title }}</strong>{% if it.text and it.text != "" %} {{ it.text | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | replace: "(1) ", "(1)&nbsp;" | replace: "(2) ", "(2)&nbsp;" | replace: "(3) ", "(3)&nbsp;" | replace: "(4) ", "(4)&nbsp;" | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</li>
+    {% if p.interests_questions.first %}
+    <ol class="ri-q">
+      {% for q in p.interests_questions %}<li>{{ q | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
       {% endfor %}
     </ol>
+    {% endif %}
   </div>
+  {% if p.interests.first %}
+  <div class="ri-cards">
+    {% for it in p.interests %}<div class="ri-card">
+      <h3>{{ it.title | escape }}</h3>
+      {% if it.text and it.text != "" %}<p>{{ it.text | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | replace: "(1) ", "(1)&nbsp;" | replace: "(2) ", "(2)&nbsp;" | replace: "(3) ", "(3)&nbsp;" | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
 </section>
 {% endif %}
