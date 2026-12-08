@@ -524,7 +524,7 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
   src: url("../fonts/lato/lato-heavy.woff2") format("woff2"); }
 
 /* Bio and Research Interests text: change size / weight here */
-.x-big { font-size: 20px; line-height: 1.6; font-weight: 600; color: var(--ink); }
+.x-big { font-size: 18px; line-height: 1.7; font-weight: 600; color: var(--ink); }   /* 简介和 Research Interests 的正文：同一字号、粗细 */
 .x-big strong, .x-big b { font-weight: 800; }
 
 /* About */
@@ -534,17 +534,32 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .xp-name .han { font-family: var(--font-han-serif); font-size: .52em; color: var(--muted); margin-left: .45em; letter-spacing: .14em; white-space: nowrap; }
 .xp-pos { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--ink); }
 .xp-logo { height: 16px; width: auto; margin-right: 6px; vertical-align: -2px; }
-.xp-bio { margin-top: 18px; }
+.xp-bio { margin-top: 22px; }
+.xp-bio .ilogo { height: 1.3em; width: auto; margin: 0 .12em 0 .05em; vertical-align: -.3em; }
+.xp-bio a .i { width: 1.15em; height: 1.15em; margin-right: .1em; vertical-align: -.2em; }
+[data-theme="dark"] .xp-bio .ilogo { padding: 1px 2px; border-radius: 3px; background: #fff; }
+.nobr { white-space: nowrap; }
+/* 简介里的学校名（profile.yml 里用 ** 包起来的部分）：加粗、和正文同色。
+   想换成金色：把下面第一行改成 color: #8F6B12;（白底上能看清的最浅的金色），第二行改成 color: #E0B84F;（夜间模式） */
+.xp-bio strong { color: inherit; }
+[data-theme="dark"] .xp-bio strong { color: inherit; }
 .xp-bio p { margin: 0; }
 .xp-bio p + p { margin-top: 14px; }
-.xp-photo { align-self: start; }
-.xp-photo img { display: block; width: 200px; height: auto; padding: 4px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--surface); }
-.xp-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; }
-.xp-links a { display: inline-flex; align-items: center; gap: 7px; }
+.xp-photo { align-self: start; margin-top: 4px; border-radius: 4px; overflow: hidden;   /* 方形头像；圆角改成 0 就是直角 */
+  background: radial-gradient(circle at 50% 36%, #8a84c8 0%, #5f589d 38%, #3d3870 72%, #28244c 100%); }   /* 头像背景：蓝紫色影棚背景，头部后面亮、四周暗 */
+.xp-photo img { display: block; width: 150px; height: 150px; object-fit: cover; }   /* 头像大小 */
+.xp-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 17px; }   /* Email / Google Scholar 按钮的字号 */
+.xp-links a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; color: var(--link);
+  background: rgba(13, 110, 253, .09); background: color-mix(in srgb, var(--link) 10%, var(--surface)); transition: background-color .15s ease; }
+.xp-links a:hover { text-decoration: none; background: rgba(13, 110, 253, .16); background: color-mix(in srgb, var(--link) 17%, var(--surface)); }
+.xp-links a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.xp-links .i { font-size: 1.1em; }
 
 /* Research Interests, Education / Experience */
-.xcard { padding: 26px 30px 22px; }
-.xh { margin: 0 0 12px; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.xcard { padding: 36px 48px 32px; }   /* 左右边距和 About 卡片一致，文字左边对齐 */
+.xh { margin: 0 0 14px; font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--ink); }   /* Research Interests / Education / Experience 标题字号 */
+.x-big .kw { color: #0A58CA; }   /* [[关键词]] 的颜色：和上面链接、按钮同一色系的深蓝 */
+[data-theme="dark"] .x-big .kw { color: #9EC5FE; }
 .ri-intro { margin: 0; }
 .ri-list { margin: 10px 0 0; padding-left: 1.4em; }
 .ri-list li + li { margin-top: 8px; }
@@ -554,30 +569,37 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .xi { display: flex; gap: 8px; padding-bottom: 14px; }
 .xi-logo { flex: none; width: 18px; height: 18px; margin-top: 3px; object-fit: contain; }
 .xi-body { flex: 1; min-width: 0; }
-.xi-name { font-size: 16.5px; line-height: 1.45; color: var(--ink); }
-.xi-meta { display: flex; align-items: flex-end; gap: 2px 14px; margin-top: 1px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.xi-name { font-size: 17.5px; line-height: 1.45; color: var(--ink); }   /* Education / Experience 学校名字号 */
+.xi-meta { display: flex; align-items: flex-end; gap: 2px 14px; margin-top: 2px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }   /* 学位、职位、日期的字号 */
 .xi-desc { flex: 1; min-width: 0; }
+.xi-desc a { white-space: nowrap; }   /* 导师名字不被换行拆开 */
 .xi-when { flex: none; margin-left: auto; color: var(--muted); white-space: nowrap; }
-.xh-sub { margin-top: 6px; font-size: 15.5px; }
-.xdated { list-style: none; margin: 0 0 12px; padding: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.xh-sub { margin-top: 12px; font-size: 18px; }
+.xdated { list-style: none; margin: 0 0 12px; padding: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .xdated li { display: flex; align-items: flex-end; gap: 14px; padding: 3px 0; }
 .xdated li > span { flex: 1; min-width: 0; }
 .xdated em { flex: none; color: var(--muted); white-space: nowrap; }
 
 @media (max-width: 900px) {
   .xprofile { column-gap: 32px; }
-  .xp-photo img { width: 168px; }
+  .xp-photo img { width: 132px; height: 132px; }
 }
 @media (max-width: 760px) {
   .xprofile { position: relative; grid-template-columns: minmax(0, 1fr); padding: 26px 22px 18px; }
-  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 88px; }
+  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 94px; }
+  .xprofile.has-photo .xp-name { min-height: 80px; display: flex; flex-wrap: wrap; align-items: center; }   /* 名字和头像一行，简介从头像下面开始 */
   .xp-photo { position: absolute; top: 24px; right: 20px; }
-  .xp-photo img { width: 76px; height: 76px; padding: 0; border-radius: 50%; object-fit: cover; }
+  .xp-photo img { width: 80px; height: 80px; }
   .xp-name { font-size: 31px; }
   .xp-name .han { display: block; margin: 6px 0 0; }
   .xp-pos { font-size: 15px; }
-  .x-big { font-size: 17.5px; }
-  .xcard { padding: 22px 20px 14px; }
+  .x-big { font-size: 16.5px; }
+  .xh { font-size: 21px; }
+  .xh-sub { font-size: 17px; }
+  .xprofile .xp-bio { font-size: 16.5px; }
+  .xp-links { font-size: 16px; gap: 10px 16px; }
+  .xp-links a { height: 42px; padding: 0 18px; }
+  .xcard { padding: 26px 22px 18px; }
   .xedu { grid-template-columns: 1fr; gap: 14px; }
   .xi-meta, .xdated li { flex-direction: column; align-items: flex-start; gap: 0; }
   .xi-when { margin-left: 0; }

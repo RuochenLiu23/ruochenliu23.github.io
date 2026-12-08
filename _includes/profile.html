@@ -10,8 +10,42 @@
     </div>
     {% endif %}
     <div class="xp-bio x-big">
-      {% for para in p.bio %}<p>{{ para | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-      {% endfor %}
+      {%- for para in p.bio %}
+      {%- assign html = para | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+      {%- comment %} :code: in the text becomes a crest (img, only if the file exists) or an icon {% endcomment %}
+      {%- for m in p.bio_icons %}
+        {%- capture token %}:{{ m.code }}:{% endcapture %}
+        {%- unless html contains token %}{% continue %}{% endunless %}
+        {%- assign rep = "" %}
+        {%- if m.img and m.img != "" %}
+          {%- assign found = site.static_files | where: "path", m.img | first %}
+          {%- if found %}{% capture rep %}<img class="ilogo" src="{{ m.img | relative_url }}" alt="" aria-hidden="true">{% endcapture %}{% endif %}
+        {%- elsif m.icon and site.data.icons[m.icon] %}
+          {%- assign rep = site.data.icons[m.icon] %}
+        {%- endif %}
+        {%- capture token_sp %}{{ token }} {% endcapture %}
+        {%- assign parts = html | split: token_sp %}
+        {%- if rep == "" %}
+          {%- assign html = parts | join: "" | replace: token, "" %}
+        {%- else %}
+          {%- comment %} wrap the crest / icon together with the next word so a line never breaks between them {% endcomment %}
+          {%- assign out = "" %}
+          {%- for part in parts %}
+            {%- if forloop.first %}{% assign out = part %}{% continue %}{% endif %}
+            {%- assign word = part | split: " " | first %}
+            {%- if word == nil or word contains "<" %}
+              {%- capture out %}{{ out }}{{ rep }} {{ part }}{% endcapture %}
+            {%- else %}
+              {%- assign n = word | size %}
+              {%- assign tail = part | slice: n, part.size %}
+              {%- capture out %}{{ out }}<span class="nobr">{{ rep }} {{ word }}</span>{{ tail }}{% endcapture %}
+            {%- endif %}
+          {%- endfor %}
+          {%- assign html = out | replace: token, rep %}
+        {%- endif %}
+      {%- endfor %}
+      <p>{{ html }}</p>
+      {%- endfor %}
     </div>
   </div>
 

@@ -7,33 +7,67 @@
 
 name: "Ruochen Liu"            # 论文作者列表里会自动加粗和这里一样的名字
 name_zh: ""                     # 中文名，例如 "张三"；留空不显示
-photo: ""                       # 照片上传到 images/ 后写 "/images/photo.jpg"；留空不显示照片
+photo: ""                        # 头像（简介右上角）。写图片路径就显示，例如 "/images/avatar.webp"；留空就不显示
 
 email: "sgrliu18@liverpool.ac.uk"
 cv: ""                          # 简历 PDF 上传到 files/ 后写 "/files/CV_Ruochen_Liu.pdf"；留空不显示 CV 链接
 
-# 名字下方的几行身份，一行一个 "- text:"
-# logo 可选：校徽图片上传到 images/logos/ 后写 logo: "/images/logos/liverpool.png"
-positions:
-  - text: "Final-year BEng Student, Computer Science and Electronic Engineering"
-  - text: "University of Liverpool"
-  - text: "Research Intern, Stony Brook University"
+# 名字下方的小字身份（现在不显示）。想加回来就去掉下面几行开头的 #
+# positions:
+#   - text: "Final-year BEng Student, Computer Science and Electronic Engineering"
+#   - text: "University of Liverpool"
+#   - text: "Research Intern, Stony Brook University"
 
 # 简介：每一段是一个 "- "，可以用 [链接文字](网址) 和 **加粗**
+# 文字里写 :liverpool: 这样的代号，会换成下面 bio_icons 里对应的校徽或图标
+# 学校名用 ** 包起来会加粗；校徽代号放在 ** 里面，这样校徽和校名不会被换行拆开
 bio:
-  - "I am a final-year undergraduate student in Computer Science and Electronic Engineering at the [University of Liverpool](https://www.liverpool.ac.uk/), where I am working on my dissertation with [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng)."
-  - "I am currently a research intern with [Dr. Chenyu You](https://chenyuyou.me/index.html) at Stony Brook University and at PuzzleLogic, Singapore. Before Liverpool, I studied Digital Media Technology at [Xi'an Jiaotong-Liverpool University](https://www.xjtlu.edu.cn/), where I worked with [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/). I have also worked with [Prof. Wei Lou](https://lewislou.github.io/) at Zhejiang Normal University."
+  - "Hi there! Welcome to my homepage. I am a final-year undergraduate student in [:computer: Computer Science and Electronic Engineering](https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-beng-hons) at the **:liverpool: University of Liverpool**. Before transferring to Liverpool, I studied [:media: Digital Media Technology](https://www.xjtlu.edu.cn/en/study/undergraduate/digital-media-technology) at **:xjtlu: Xi'an Jiaotong-Liverpool University (XJTLU)**."
+  - "I am advised by [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng) at the **:liverpool: University of Liverpool**, [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) at **:xjtlu: XJTLU**, and [Dr. Chenyu You](https://chenyuyou.me/index.html) at **:stonybrook: Stony Brook University**. I also collaborate with [Prof. Wei Lou](https://lewislou.github.io/) at **:cuhksz: The Chinese University of Hong Kong, Shenzhen** (now at **:zjnu: Zhejiang Normal University**)."
+
+# 简介里的校徽和图标
+#   code = 在简介里写成 :code: 的代号
+#   img  = 校徽图片路径（放在 images/logos/ 里；图片文件存在才会显示，不存在就自动不显示）
+#   icon = icons.yml 里的图标名
+bio_icons:
+  - code: liverpool
+    img: /images/logos/liverpool.png
+  - code: stonybrook
+    img: /images/logos/stonybrook.png
+  - code: xjtlu
+    img: /images/logos/xjtlu.png
+  - code: cuhksz
+    img: /images/logos/cuhksz.png
+  - code: zjnu
+    img: /images/logos/zjnu.png
+  - code: computer
+    icon: computer
+  - code: media
+    icon: media
 
 # Research Interests 一栏（在简介下面、Education 上面）
-# interests_intro 是列表上面那句话；interests 每个 "- title:" 是编号列表里的一条，可以增删
-interests_intro: "I am interested in learning structure-aware, semantically meaningful representations, with a focus on robust, efficient, and interpretable AI for real-world healthcare. In particular:"
+# interests_intro 是列表上面那段话；interests 每个 "- title:" + "text:" 是编号列表里的一条，可以增删
+# 写法：[[关键词]] = 蓝色加粗（对应 LaTeX 的 \kw{\textbf{...}}）；**词** = 普通加粗（对应 \textbf{...}）
+interests_intro: >-
+  My research focuses on structure-aware, semantically meaningful representations, the key for machines
+  to learn and develop intelligence, across [[computer vision]], [[multimodal learning]], and the more
+  foundational [[signal modeling]]. I am currently extending this research to [[large language models]]
+  and [[reinforcement learning]]. Through these explorations, I seek to improve model **robustness**,
+  **efficiency**, and **interpretability**, with particular emphasis on [[healthcare]], mainly
+  [[computational pathology and microscopy imaging]]. Specifically, my work proceeds along three lines:
 interests:
-  - title: "Computer Vision for Computational Pathology"
-    text: "Structure-aware cell detection and instance segmentation, and domain generalization across organs and scanners."
-  - title: "Multimodal Learning and Signal Modeling"
-    text: "Cross-modal translation between histology images and spatial transcriptomics, and representation learning for medical signals."
-  - title: "Large Language Models and Reinforcement Learning"
-    text: "Multimodal LLMs for pathology, and world models that reason in latent space with rollouts optimized by reinforcement learning."
+  - title: "Structure-aware representation."
+    text: >-
+      Mining latent cues intrinsic to data for robust and discriminative image and signal representations.
+  - title: "Principle-informed modeling."
+    text: >-
+      (1) Grounding representations in domain principles, particularly from biology. (2) Elucidating model
+      mechanisms to guide architectural design. Aiming to enhance performance and interpretability.
+  - title: "Multimodal LLMs with reasoning."
+    text: >-
+      (1) Adapting MLLMs via domain-knowledge fine-tuning and retrieval augmentation. (2) In latent space,
+      enhancing reasoning quality and interpretability by exploring divergent thinking and evidence
+      verification, with reinforcement learning shaping reasoning trajectories.
 
 # 简介下方（Email 旁边）和页尾的链接。url 填上才会显示
 # icon 可选：scholar | code | linkedin | orcid | link

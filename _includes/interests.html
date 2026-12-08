@@ -3,9 +3,10 @@
 <section id="research" class="card xcard" aria-labelledby="ri-title">
   <h2 class="xh" id="ri-title">Research Interests</h2>
   <div class="x-big">
-    {% if p.interests_intro and p.interests_intro != "" %}<p class="ri-intro">{{ p.interests_intro | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
+    {%- comment %} [[keyword]] becomes a blue bold keyword; **word** is plain bold; (1) (2) stay on the same line as the next word {% endcomment %}
+    {% if p.interests_intro and p.interests_intro != "" %}<p class="ri-intro">{{ p.interests_intro | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
     <ol class="ri-list">
-      {% for it in p.interests %}<li><strong>{{ it.title }}</strong>{% if it.text and it.text != "" %} – {{ it.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</li>
+      {% for it in p.interests %}<li><strong>{{ it.title }}</strong>{% if it.text and it.text != "" %} {{ it.text | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" | replace: "(1) ", "(1)&nbsp;" | replace: "(2) ", "(2)&nbsp;" | replace: "(3) ", "(3)&nbsp;" | replace: "(4) ", "(4)&nbsp;" | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endif %}</li>
       {% endfor %}
     </ol>
   </div>
