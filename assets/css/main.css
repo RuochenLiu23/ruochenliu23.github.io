@@ -8,6 +8,9 @@
   src: local("Lato Bold"), local("Lato-Bold"), url("../fonts/lato-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Lato"; font-style: italic; font-weight: 700; font-display: swap;
   src: local("Lato Bold Italic"), local("Lato-BoldItalic"), url("../fonts/lato-latin-700-italic.woff2") format("woff2"); }
+/* Lato Medium (500): authors and paper summaries, a little heavier than body text */
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/lato/lato-medium.woff2") format("woff2"); }
 
 /* =====================================================================
    Personal homepage demo, v2
@@ -53,7 +56,7 @@
   --font-han-serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 14px;
-  --wrap: 1000px;
+  --wrap: 1400px;   /* 内容和卡片的最大宽度 */
   --nav-h: 60px;
   --when-w: 100px;
 }
@@ -331,10 +334,10 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .pub-title { margin: 0 0 6px; font-size: 18.5px; line-height: 1.4; font-weight: 700; }
 .pub-title a { color: var(--ink); }
 .pub-title a:hover { color: var(--link); }
-.pub-authors { list-style: none; margin: 0; padding: 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--ink); }   /* 作者：和 News 正文同色 */
+.pub-authors { list-style: none; margin: 0; padding: 0; font-size: 16.5px; font-weight: 500; line-height: 1.6; color: var(--ink); }   /* 作者：稍粗（Lato Medium） */
 .pub-authors li { display: inline; }
 /* inline-block keeps the separator out of the bold/underline applied to your own name */
-.pub-authors li + li::before { content: ", "; display: inline-block; white-space: pre; font-weight: 400; color: var(--ink); }
+.pub-authors li + li::before { content: ", "; display: inline-block; white-space: pre; font-weight: 500; color: var(--ink); }
 .pub-authors .me { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .pub-authors sup { font-size: .7em; margin-left: 1px; }
 .pub-authors.is-collapsed .au-extra, .pub-authors:not(.is-collapsed) .au-gap { display: none; }
@@ -352,9 +355,9 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .pill { display: inline-block; padding: 3px 9px 4px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .01em; color: #fff; }
 .pill-hot { background: var(--hot); }
 .pill-quiet { background: var(--quiet); }
-.pub-tldr { margin: 8px 0 0; font-size: 16.5px; font-weight: 400; line-height: 1.6; color: var(--ink); max-width: 78ch; }   /* 论文简介：和 News 正文同字号、同色 */
+.pub-tldr { margin: 14px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid #CFE0F7; font-size: 17px; font-weight: 500; line-height: 1.6; color: #16191d; max-width: 920px; }   /* 论文简介：和上面的会议名拉开距离，左边一条浅蓝竖线 */
 /* Abstract 展开后的方框 */
-.pub-abs { margin-top: 12px; max-width: 78ch; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 400; line-height: 1.72; color: var(--ink); }
+.pub-abs { margin-top: 12px; max-width: 920px; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 400; line-height: 1.72; color: var(--ink); }
 .pub-abs p { margin: 0; }
 /* Publications 标题下面那行小字（文字在 _config.yml 的 pubs_note 里改） */
 .pubs-note { flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--ink-2); }
@@ -577,12 +580,13 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
    so day / night mode works here too.
    ===================================================================== */
 /* Bio and Research Interests text: change size / weight here */
+[data-theme="dark"] .pub-tldr { color: var(--ink); border-left-color: rgba(158, 197, 254, .35); }
 [data-theme="dark"] body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }   /* 夜间模式：浅色字在深底上用细一点的渲染 */
 .x-big { font-size: 18px; line-height: 1.7; font-weight: 400; color: var(--ink); }   /* 简介和 Research Interests 的正文：同一字号、粗细（字体同 shucheng2003.github.io：Lato 常规体） */
 .x-big strong, .x-big b { font-weight: 700; }
 
 /* About */
-.xprofile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; padding: 44px 48px 24px; }
+.xprofile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; padding: 44px 48px 24px; }
 .xp-text { min-width: 0; }
 .xp-name { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
 .xp-name .han { font-family: var(--font-han-serif); font-size: .52em; color: var(--muted); margin-left: .45em; letter-spacing: .14em; white-space: nowrap; }
@@ -601,7 +605,7 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .xp-bio p + p { margin-top: 14px; }
 .xp-photo { align-self: start; margin-top: 4px; border-radius: 4px; overflow: hidden;   /* 照片：整张显示，不裁剪 */
   background: radial-gradient(circle at 50% 36%, #8a84c8 0%, #5f589d 38%, #3d3870 72%, #28244c 100%); }   /* 照片背景：蓝紫色影棚背景，头部后面亮、四周暗 */
-.xp-photo img { display: block; width: 140px; height: auto; }   /* 照片宽度（高度按原图比例自动算） */
+.xp-photo img { display: block; width: 164px; height: auto; }   /* 照片宽度（高度按原图比例自动算） */
 .xp-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 17px; }   /* Email / Google Scholar 按钮的字号 */
 .xp-links a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; color: var(--link);
   background: rgba(13, 110, 253, .09); background: color-mix(in srgb, var(--link) 10%, var(--surface)); transition: background-color .15s ease; }
@@ -635,15 +639,15 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .xdated em { flex: none; color: var(--muted); white-space: nowrap; }
 
 @media (max-width: 900px) {
-  .xprofile { column-gap: 32px; }
-  .xp-photo img { width: 120px; }
+  .xprofile { column-gap: 22px; }
+  .xp-photo img { width: 136px; }
 }
 @media (max-width: 760px) {
   .xprofile { position: relative; grid-template-columns: minmax(0, 1fr); padding: 26px 22px 18px; }
-  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 90px; }
-  .xprofile.has-photo .xp-name { min-height: 104px; display: flex; flex-wrap: wrap; align-items: center; }   /* 名字和照片一行，简介从照片下面开始 */
+  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 98px; }
+  .xprofile.has-photo .xp-name { min-height: 114px; display: flex; flex-wrap: wrap; align-items: center; }   /* 名字和照片一行，简介从照片下面开始 */
   .xp-photo { position: absolute; top: 24px; right: 20px; }
-  .xp-photo img { width: 72px; }
+  .xp-photo img { width: 80px; }
   .xp-name { font-size: 24px; }
   .xp-name .han { display: block; margin: 6px 0 0; }
   .xp-pos { font-size: 15px; }
