@@ -44,7 +44,8 @@
           {%- assign html = out | replace: token, rep %}
         {%- endif %}
       {%- endfor %}
-      <p>{{ html }}</p>
+      {%- comment %} keep "Dr." / "Prof." on the same line as the name that follows {% endcomment %}
+      <p>{{ html | replace: '>Dr. ', '>Dr.&nbsp;' | replace: '>Prof. ', '>Prof.&nbsp;' }}</p>
       {%- endfor %}
     </div>
   </div>

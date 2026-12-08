@@ -7,7 +7,7 @@
 
 name: "Ruochen Liu"            # 论文作者列表里会自动加粗和这里一样的名字
 name_zh: ""                     # 中文名，例如 "张三"；留空不显示
-photo: "/images/avatar.webp"     # 头像（简介右上角）。写图片路径就显示，留空 "" 就不显示
+photo: "/images/portrait.webp"   # 照片（简介右上角）：整张证件照不裁剪，背景是蓝紫色影棚背景。写图片路径就显示，留空 "" 就不显示
 
 email: "sgrliu18@liverpool.ac.uk"
 cv: ""                          # 简历 PDF 上传到 files/ 后写 "/files/CV_Ruochen_Liu.pdf"；留空不显示 CV 链接

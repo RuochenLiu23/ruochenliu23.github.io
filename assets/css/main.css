@@ -584,7 +584,7 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 /* About */
 .xprofile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; padding: 44px 48px 24px; }
 .xp-text { min-width: 0; }
-.xp-name { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
+.xp-name { margin: 0; font-size: 32px; line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
 .xp-name .han { font-family: var(--font-han-serif); font-size: .52em; color: var(--muted); margin-left: .45em; letter-spacing: .14em; white-space: nowrap; }
 .xp-pos { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--ink); }
 .xp-logo { height: 16px; width: auto; margin-right: 6px; vertical-align: -2px; }
@@ -599,9 +599,9 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 [data-theme="dark"] .xp-bio strong { color: inherit; }
 .xp-bio p { margin: 0; }
 .xp-bio p + p { margin-top: 14px; }
-.xp-photo { align-self: start; margin-top: 4px; border-radius: 4px; overflow: hidden;   /* 方形头像；圆角改成 0 就是直角 */
-  background: radial-gradient(circle at 50% 36%, #8a84c8 0%, #5f589d 38%, #3d3870 72%, #28244c 100%); }   /* 头像背景：蓝紫色影棚背景，头部后面亮、四周暗 */
-.xp-photo img { display: block; width: 150px; height: 150px; object-fit: cover; }   /* 头像大小 */
+.xp-photo { align-self: start; margin-top: 4px; border-radius: 4px; overflow: hidden;   /* 照片：整张显示，不裁剪 */
+  background: radial-gradient(circle at 50% 36%, #8a84c8 0%, #5f589d 38%, #3d3870 72%, #28244c 100%); }   /* 照片背景：蓝紫色影棚背景，头部后面亮、四周暗 */
+.xp-photo img { display: block; width: 140px; height: auto; }   /* 照片宽度（高度按原图比例自动算） */
 .xp-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 17px; }   /* Email / Google Scholar 按钮的字号 */
 .xp-links a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; color: var(--link);
   background: rgba(13, 110, 253, .09); background: color-mix(in srgb, var(--link) 10%, var(--surface)); transition: background-color .15s ease; }
@@ -636,15 +636,15 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 
 @media (max-width: 900px) {
   .xprofile { column-gap: 32px; }
-  .xp-photo img { width: 132px; height: 132px; }
+  .xp-photo img { width: 120px; }
 }
 @media (max-width: 760px) {
   .xprofile { position: relative; grid-template-columns: minmax(0, 1fr); padding: 26px 22px 18px; }
-  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 94px; }
-  .xprofile.has-photo .xp-name { min-height: 80px; display: flex; flex-wrap: wrap; align-items: center; }   /* 名字和头像一行，简介从头像下面开始 */
+  .xprofile.has-photo .xp-name, .xprofile.has-photo .xp-pos { padding-right: 90px; }
+  .xprofile.has-photo .xp-name { min-height: 104px; display: flex; flex-wrap: wrap; align-items: center; }   /* 名字和照片一行，简介从照片下面开始 */
   .xp-photo { position: absolute; top: 24px; right: 20px; }
-  .xp-photo img { width: 80px; height: 80px; }
-  .xp-name { font-size: 27px; }
+  .xp-photo img { width: 72px; }
+  .xp-name { font-size: 24px; }
   .xp-name .han { display: block; margin: 6px 0 0; }
   .xp-pos { font-size: 15px; }
   .x-big { font-size: 16.5px; }
