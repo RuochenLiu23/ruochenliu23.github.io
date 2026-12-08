@@ -46,26 +46,32 @@ bio_icons:
     icon: media
 
 # Research Interests 一栏（在简介下面、Education 上面）
-# interests_intro 是列表上面那段话；interests 每个 "- title:" + "text:" 是编号列表里的一条，可以增删
-# 写法：[[关键词]] = 蓝色加粗（对应 LaTeX 的 \kw{\textbf{...}}）；**词** = 普通加粗（对应 \textbf{...}）
+# interests_intro 是最上面那段话；interests_questions 是下面带圆点竖线（时间轴样式）的几个问题；
+# interests 是最下面并排的三张卡片（每个 "- title:" + "text:" 一张，颜色依次是蓝、红、绿）
+# 写法：[[关键词]] = 蓝色加粗；**词** = 普通加粗；<br> = 在这里换行
 interests_intro: >-
   My research focuses on structure-aware, semantically meaningful representations, the key for machines
-  to learn and develop intelligence, across [[computer vision]], [[multimodal learning]], and the more
-  foundational [[signal modeling]]. I am currently extending this research to [[large language models]]
-  and [[reinforcement learning]]. Through these explorations, I seek to improve model **robustness**,
-  **efficiency**, and **interpretability**, with particular emphasis on [[healthcare]], mainly
-  [[computational pathology and microscopy imaging]]. Specifically, my work proceeds along three lines:
+  to understand data and develop intelligence, across [[computer vision]], [[multimodal learning]], and
+  fundamental [[signal modeling]], as machines internally read data as signals. I am currently extending
+  this research to [[large language models]] and [[reinforcement learning]]. My goal is to improve model
+  **robustness**, **efficiency**, and **interpretability**, with a particular emphasis on [[healthcare]],
+  especially [[computational pathology and microscopy imaging]]. Specifically, my research is driven by
+  the following questions:
+interests_questions:
+  - "How can we enable models to learn robust, meaningful representations from complex and imperfect real-world data?"
+  - "How can we ground model learning in scientific domain principles and mechanistic understanding to enhance reliability?"
+  - "How can LLMs integrate diverse multimodal data to learn and reason more accurately and reliably in solving domain-specific scientific and real-world problems?"
 interests:
-  - title: "Structure-aware representation."
+  - title: "Structure-aware Representation"
     text: >-
       Mining latent cues intrinsic to data for robust and discriminative image and signal representations.
-  - title: "Principle-informed modeling."
+  - title: "Principle-informed Modeling"
     text: >-
       (1) Grounding representations in domain principles, particularly from biology. (2) Elucidating model
       mechanisms to guide architectural design. Aiming to enhance performance and interpretability.
-  - title: "Multimodal LLMs with reasoning."
+  - title: "Multimodal LLMs with Reasoning"
     text: >-
-      (1) Adapting MLLMs via domain-knowledge fine-tuning and retrieval augmentation. (2) In latent space,
+      (1) Adapting MLLMs via domain-knowledge fine-tuning and retrieval augmentation.<br>(2) In latent space,
       enhancing reasoning quality and interpretability by exploring divergent thinking and evidence
       verification, with reinforcement learning shaping reasoning trajectories.
 
