@@ -331,17 +331,17 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .pub-title { margin: 0 0 6px; font-size: 18.5px; line-height: 1.4; font-weight: 700; }
 .pub-title a { color: var(--ink); }
 .pub-title a:hover { color: var(--link); }
-.pub-authors { list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink-2); }   /* 作者 */
+.pub-authors { list-style: none; margin: 0; padding: 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--ink); }   /* 作者：和 News 正文同色 */
 .pub-authors li { display: inline; }
 /* inline-block keeps the separator out of the bold/underline applied to your own name */
-.pub-authors li + li::before { content: ", "; display: inline-block; white-space: pre; font-weight: 400; color: var(--ink-2); }
+.pub-authors li + li::before { content: ", "; display: inline-block; white-space: pre; font-weight: 400; color: var(--ink); }
 .pub-authors .me { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .pub-authors sup { font-size: .7em; margin-left: 1px; }
 .pub-authors.is-collapsed .au-extra, .pub-authors:not(.is-collapsed) .au-gap { display: none; }
 .pub-authors .au-more::before { content: " "; }
 .au-toggle { border: 0; background: none; padding: 0 0 0 4px; cursor: pointer; color: var(--link); font-size: 13.5px; font-weight: 700; }
 .au-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pub-venue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; font-size: 15px; }
+.pub-venue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 0; font-size: 16px; }
 .venue { font-weight: 700; font-style: italic; color: var(--ink); }   /* 会议/期刊全称 */
 /* Oral：和 News 里一样的金色奖杯 + 黄色荧光笔 */
 .oral { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--ink); }
@@ -352,12 +352,12 @@ main { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 8px; }
 .pill { display: inline-block; padding: 3px 9px 4px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .01em; color: #fff; }
 .pill-hot { background: var(--hot); }
 .pill-quiet { background: var(--quiet); }
-.pub-tldr { margin: 8px 0 0; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink-2); max-width: 78ch; }   /* 论文简介 */
+.pub-tldr { margin: 8px 0 0; font-size: 16.5px; font-weight: 400; line-height: 1.6; color: var(--ink); max-width: 78ch; }   /* 论文简介：和 News 正文同字号、同色 */
 /* Abstract 展开后的方框 */
-.pub-abs { margin-top: 12px; max-width: 78ch; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 15px; font-weight: 400; line-height: 1.72; color: var(--ink-2); }
+.pub-abs { margin-top: 12px; max-width: 78ch; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; font-weight: 400; line-height: 1.72; color: var(--ink); }
 .pub-abs p { margin: 0; }
 /* Publications 标题下面那行小字（文字在 _config.yml 的 pubs_note 里改） */
-.pubs-note { flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--muted); }
+.pubs-note { flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--ink-2); }
 .pubs-note .i { flex: none; width: 19px; height: 19px; margin-top: 2.5px; stroke-width: 1.8; }
 .pub-abs p + p { margin-top: 10px; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
