@@ -56,7 +56,7 @@
   --font-han-serif: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 14px;
-  --wrap: 1400px;   /* 内容和卡片的最大宽度 */
+  --wrap: 1240px;   /* 内容和卡片的最大宽度（卡片 = 这个值 - 40px，现在是 1200px） */
   --nav-h: 60px;
   --when-w: 100px;
 }
