@@ -12,26 +12,33 @@
       <button class="filter" type="button" data-filter="review" aria-pressed="false">Under review <span class="count"></span></button>
       <button class="filter" type="button" data-filter="preprint" aria-pressed="false">Preprint <span class="count"></span></button>
     </div>
+    {% if site.pubs_note and site.pubs_note != "" %}<p class="pubs-note">{{ site.data.icons.hourglass }}<span>{{ site.pubs_note | escape }}</span></p>{% endif %}
   </div>
   {% if has_eq or has_corr %}<p class="pub-legend">{% if has_eq %}<sup>*</sup>&#8202;Equal contribution{% endif %}{% if has_eq and has_corr %}, {% endif %}{% if has_corr %}<sup>#</sup>&#8202;corresponding author{% endif %}.</p>{% endif %}
   <p class="sr-only" id="pub-status" role="status" aria-live="polite"></p>
 
   <div class="pubs">
     {% for pub in site.data.publications %}
-    <article class="pub" data-type="{{ pub.type | default: 'conference' }}"{% if pub.first %} data-first{% endif %}>
-      <button class="pub-thumb" type="button" aria-label="Enlarge figure">
+    {% assign ptype = pub.type | default: 'conference' %}{% assign badge = pub.badge | default: '' | downcase %}
+    <article class="pub" data-type="{{ ptype }}"{% if pub.first %} data-first{% endif %}>
+      <button class="pub-thumb{% if pub.image and pub.image != '' %} has-img{% endif %}{% if pub.image_style == 'logo' %} is-logo{% endif %}" type="button" aria-label="Enlarge figure">
         {% if pub.image and pub.image != "" %}<img src="{{ pub.image | relative_url }}" alt="Figure for {{ pub.title | escape }}" loading="lazy">{% else %}<span class="cover" data-seed="{{ pub.id }}"></span>{% endif %}
+        {% if pub.venue_short and pub.venue_short != "" %}<span class="pub-tag{% if ptype == 'review' or ptype == 'preprint' %} is-quiet{% endif %}">{{ pub.venue_short | escape }}</span>{% endif %}
         <span class="zoom-hint" aria-hidden="true">{{ site.data.icons.zoom }}</span>
       </button>
       <div class="pub-body">
         <h3 class="pub-title">{% if pub.url and pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title | escape }}</a>{% else %}{{ pub.title | escape }}{% endif %}</h3>
         <ul class="pub-authors">{% for a in pub.authors %}{% assign clean = a | remove: '*' | remove: '#' | strip %}<li{% if clean == me %} class="me"{% elsif clean == 'et al.' %} class="etal"{% endif %}>{{ clean | escape }}{% if a contains '*' %}<sup>*</sup>{% endif %}{% if a contains '#' %}<sup>#</sup>{% endif %}</li>{% endfor %}</ul>
-        <p class="pub-venue"><span class="venue">{{ pub.venue | escape }}</span>{% if pub.badge and pub.badge != "" %}<span class="pill pill-{{ pub.badge_style | default: 'hot' }}">{{ pub.badge | escape }}</span>{% endif %}{% if pub.meta and pub.meta != "" %}<span class="venue-meta">{{ pub.meta | escape }}</span>{% endif %}</p>
+        <p class="pub-venue"><span class="venue">{{ pub.venue | escape }}</span>{% if badge == "oral" %}<span class="oral">{{ site.data.icons.trophy }}<mark>Oral</mark></span>{% elsif badge != "" %}<span class="pill pill-{{ pub.badge_style | default: 'quiet' }}">{{ pub.badge | escape }}</span>{% endif %}{% if pub.meta and pub.meta != "" %}<span class="venue-meta">{{ pub.meta | escape }}</span>{% endif %}</p>
         {% if pub.tldr and pub.tldr != "" %}<p class="pub-tldr">{{ pub.tldr | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
         <div class="pub-links">
           {% for l in pub.links %}{% if l.url and l.url != "" %}<a class="pub-link" href="{{ l.url }}">{{ l.label | escape }}</a>{% endif %}{% endfor %}
-          {% if pub.bibtex and pub.bibtex != "" %}<button class="pub-link" type="button" data-bib-toggle aria-expanded="false" aria-controls="bib-{{ pub.id }}">BibTeX</button>{% endif %}
+          {% if pub.abstract and pub.abstract != "" %}<button class="pub-link" type="button" data-panel-toggle aria-expanded="false" aria-controls="abs-{{ pub.id }}">Abstract</button>{% endif %}
+          {% if pub.bibtex and pub.bibtex != "" %}<button class="pub-link" type="button" data-panel-toggle aria-expanded="false" aria-controls="bib-{{ pub.id }}">BibTeX</button>{% endif %}
         </div>
+        {% if pub.abstract and pub.abstract != "" %}
+        <div class="pub-abs" id="abs-{{ pub.id }}" hidden>{{ pub.abstract | markdownify }}</div>
+        {% endif %}
         {% if pub.bibtex and pub.bibtex != "" %}
         <div class="bibtex" id="bib-{{ pub.id }}" hidden>
 <pre><code>{{ pub.bibtex | strip | escape }}</code></pre>

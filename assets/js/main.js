@@ -132,10 +132,10 @@
     });
   });
 
-  /* ---------- long author lists: keep first three, you and the last author ---------- */
+  /* ---------- very long author lists (more than 10): keep first three, you and the last author ---------- */
   $$('.pub-authors').forEach(function (list, idx) {
     var names = $$('li:not(.etal)', list);
-    if (names.length <= 6) return;
+    if (names.length <= 10) return;   /* 超过 10 位作者才折叠 */
     var keep = {}, prevHidden = false;
     [0, 1, 2, names.length - 1].forEach(function (i) { keep[i] = true; });
     names.forEach(function (li, i) { if (li.classList.contains('me')) keep[i] = true; });
@@ -183,11 +183,18 @@
     });
   });
 
-  /* ---------- BibTeX ---------- */
-  $$('[data-bib-toggle]').forEach(function (btn) {
+  /* ---------- Abstract / BibTeX panels: click to expand, one open at a time per paper ---------- */
+  $$('[data-panel-toggle]').forEach(function (btn) {
     var box = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!box) return;
     btn.addEventListener('click', function () {
       var open = box.hidden;
+      $$('[data-panel-toggle]', btn.parentNode).forEach(function (other) {
+        if (other === btn) return;
+        var otherBox = document.getElementById(other.getAttribute('aria-controls'));
+        if (otherBox) otherBox.hidden = true;
+        other.setAttribute('aria-expanded', 'false');
+      });
       box.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
     });

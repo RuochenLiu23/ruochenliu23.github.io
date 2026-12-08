@@ -1,13 +1,19 @@
-{% assign groups = site.data.news | group_by: "year" %}
-<section id="news" class="card" aria-labelledby="news-title">
-  <div class="card-head"><h2 id="news-title" class="card-title">News</h2></div>
+{%- comment %} years in the order they first appear (newest first), taken from the first four characters of date {% endcomment -%}
+{%- assign ys = "" -%}
+{%- for n in site.data.news -%}
+  {%- assign y = n.date | append: "" | slice: 0, 4 -%}
+  {%- unless ys contains y -%}{%- capture ys -%}{{ ys }},{{ y }}{%- endcapture -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign years = ys | remove_first: "," | split: "," -%}
+<section id="news" class="card xcard news-card" aria-labelledby="news-title">
+  <h2 id="news-title" class="xh">News</h2>
   <div class="news" data-news data-visible="{{ site.news_visible | default: 6 }}">
-    {% for g in groups %}
+    {% for y in years %}
     <div class="news-year">
-      <h3 class="news-y">{{ g.name }}</h3>
+      <h3 class="news-y">{{ y }}</h3>
       <ul class="news-list">
-        {% for n in g.items %}<li><span>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% if n.date and n.date != "" %}<time>{{ n.date }}</time>{% endif %}</li>
-        {% endfor %}
+        {% for n in site.data.news %}{% assign ny = n.date | append: "" | slice: 0, 4 %}{% if ny == y %}<li class="news-item{% if n.icon == 'trophy' %} is-oral{% endif %}"><span class="news-ic">{% if n.icon and site.data.icons[n.icon] %}{{ site.data.icons[n.icon] }}{% else %}<span class="news-dot"></span>{% endif %}</span><span class="news-tx"><span class="news-d">[{{ n.date }}]</span> {% assign t = n.text | replace: "[[", '<strong class="kw">' | replace: "]]", "</strong>" %}{% if n.icon == 'trophy' %}{% assign t = t | replace: "oral presentation", '<mark class="hl">oral presentation</mark>' %}{% endif %}{{ t | replace: " IF ", " IF&nbsp;" | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+        {% endif %}{% endfor %}
       </ul>
     </div>
     {% endfor %}

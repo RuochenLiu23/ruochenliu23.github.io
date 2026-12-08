@@ -1,5 +1,6 @@
-{% if site.data.awards.first or site.data.service.first %}
-<section id="honors" class="card duo" aria-label="Awards, service and talks">
+{% assign show_service = false %}{% if site.data.service.first and site.show_service != false %}{% assign show_service = true %}{% endif %}
+{% if site.data.awards.first or show_service %}
+<section id="honors" class="card duo" aria-label="{% if show_service %}Awards, service and talks{% else %}Awards and scholarships{% endif %}">
   {% if site.data.awards.first %}
   <div>
     <h2 class="duo-title">Awards &amp; Scholarships</h2>
@@ -9,7 +10,7 @@
     </ul>
   </div>
   {% endif %}
-  {% if site.data.service.first %}
+  {% if show_service %}
   <div>
     <h2 class="duo-title">Service &amp; Talks</h2>
     <ul class="dated">

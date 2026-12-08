@@ -12,8 +12,14 @@ footer_scene: sky
 # 是否在页尾显示 Sky / Space / AI 切换按钮。选定主题后改成 false
 scene_switcher: true
 
-# 新闻默认显示几条，其余折叠在 "Show more" 里
-news_visible: 6
+# 新闻默认显示几条，其余折叠在 "Show more" 按钮里（现在显示 2026 年的 5 条；想全部显示就改成 20）
+news_visible: 5
+
+# Publications 列表最下面的一行小字（还没公开的在审论文）；不想显示就改成 ""
+pubs_note: "Some papers currently under review are not listed here yet. Stay tuned!"
+
+# 页面底部右栏 Service & Talks：先隐藏（false）；想显示就改成 true
+show_service: false
 
 # 用户主页（用户名.github.io）保持为空
 baseurl: ""

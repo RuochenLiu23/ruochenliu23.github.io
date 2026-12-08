@@ -1,46 +1,80 @@
 # ============================================================
-#  新闻。最新的写在最上面，按 year 自动分组。
-#  text 里可以用 **加粗** 和 [链接](https://...)
-#  想显示具体日期，就加一行 date，例如   date: "Oct 12"
-#  默认显示的条数在 _config.yml 的 news_visible 里改
-#  现在只显示论文相关的新闻；前面带 "# " 的几条暂时不显示，想加回来就把那两行开头的 "# " 删掉
+#  新闻。最新的写在最上面，按年份自动分组（年份取 date 的前四位）。
+#  date 写成 "年.月"，一定要加引号，例如 "2026.11"；页面上显示为 [2026.11]
+#  text 里的写法：[[ISBI 2026]] = 蓝色加粗（会议 / 期刊名），**University of Liverpool** = 普通加粗（学校），[文字](https://...) = 链接
+#  icon 是每条前面的小图标：trophy = 去做了 oral 报告（金色奖杯），file = 论文接收，book = 期刊发表，pin = 参会，
+#       flask = 加入实验室，school = 学校，flag = 挑战赛，team = 团队 / 合作，medal = 奖学金 / 获奖；不写就显示小圆点
+#  icon 是 trophy 的条目里，"oral presentation" 会自动加粗并加上亮黄色的荧光笔底线（论文接收的条目不加）
+#  默认显示的条数在 _config.yml 的 news_visible 里改（超出的会折叠到 Show more 里）
 # ============================================================
 
-# - year: 2026
-#   text: "Joined **PuzzleLogic** (Singapore) as a research intern, working on multimodal large language models for pathology."
+- date: "2026.11"
+  icon: book
+  text: "Our summary paper on the MICCAI COSAS 2024 Challenge was accepted and published in [[Medical Image Analysis]] (JCR Q1, IF 14.0)."
 
-# - year: 2026
-#   text: "Started a research internship with [Dr. Chenyu You](https://chenyuyou.me/index.html) at **Stony Brook University**."
+- date: "2026.07"
+  icon: file
+  text: "One paper was accepted at [[ACM MM 2026]]."
 
-# - year: 2026
-#   text: "Began a collaboration with **Amazon** (China) on medical retrieval-augmented generation."
+- date: "2026.06"
+  icon: flask
+  text: "Joined [Dr. Chenyu You](https://chenyuyou.me/index.html)'s lab at **Stony Brook University**."
 
-- year: 2026
-  text: "Path2ST was accepted to **ACM MM 2026**."
+- date: "2026.04"
+  icon: trophy
+  text: "Attended [[ISBI 2026]] in London, UK, giving an oral presentation."
 
-- year: 2026
-  text: "Our COSAS 2024 challenge paper was published in **Medical Image Analysis**."
+- date: "2026.01"
+  icon: file
+  text: "One paper was accepted at [[ISBI 2026]] as an oral presentation."
 
-- year: 2026
-  text: "Direction-Guided Watershed was accepted to **ISBI 2026** as an oral presentation."
+- date: "2025.11"
+  icon: pin
+  text: "Attended [[BMVC 2025]] in Sheffield, UK."
 
-# - year: 2025
-#   text: "Moved to the **University of Liverpool** to study Computer Science and Electronic Engineering, with an Excellence Scholarship."
+- date: "2025.09"
+  icon: school
+  text: "Transferred to study at the **University of Liverpool**."
 
-- year: 2025
-  text: "CellMamba was accepted to **BMVC 2025**."
+- date: "2025.07"
+  icon: file
+  text: "One paper was accepted at [[BMVC 2025]]."
 
-- year: 2025
-  text: "Our cross-organ domain generalization paper was accepted to **ISBI 2025** as an oral presentation."
+- date: "2024.12"
+  icon: file
+  text: "Our domain generalization solution for the MICCAI COSAS 2024 Challenge was accepted at [[ISBI 2025]] as an oral presentation."
 
-# - year: 2024
-#   text: "Co-organized the [MICCAI COSAS 2024 Challenge](https://cosas.grand-challenge.org/organizers/)."
+- date: "2024.10"
+  icon: flag
+  text: "The MICCAI COSAS 2024 Challenge was successfully held at [[MICCAI 2024]] in Marrakesh, Morocco."
 
-# - year: 2024
+- date: "2024.08"
+  icon: trophy
+  text: "Attended [[ICBIP 2024]] in Suzhou, China, giving an oral presentation on our benchmark study and introducing the MICCAI COSAS 2024 Challenge."
+
+- date: "2024.07"
+  icon: team
+  text: "Joined the [MICCAI COSAS 2024 Challenge](https://cosas.grand-challenge.org/), assisting with organization and benchmarking segmentation models for domain generalization in histopathology."
+
+# ------------------------------------------------------------
+#  暂时不显示的几条。想加回来：删掉每行开头的 "# "，再按日期挪到上面对应的位置。
+# ------------------------------------------------------------
+# - date: "2026.10"
+#   icon: flask
+#   text: "Joined PuzzleLogic (Singapore) as a research intern, working on multimodal large language models for pathology."
+#
+# - date: "2026.06"
+#   icon: team
+#   text: "Began a collaboration with Amazon (China) on medical retrieval-augmented generation."
+#
+# - date: "2025.09"
+#   icon: medal
+#   text: "Received the Excellence Scholarship from the University of Liverpool."
+#
+# - date: "2024.08"
+#   icon: medal
 #   text: "Received the Continuing Academic Merit Scholarship."
-
-# - year: 2024
-#   text: "Became an Undergraduate Research Fellow with [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) at XJTLU."
-
-- year: 2024
-  text: "Our domain generalization benchmark for histopathology was accepted to **ICBIP 2024** as an oral presentation."
+#
+# - date: "2024.07"
+#   icon: flask
+#   text: "Became an Undergraduate Research Fellow with Dr. Jingxin Liu at XJTLU."

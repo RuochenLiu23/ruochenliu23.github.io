@@ -2,17 +2,22 @@
 #  论文列表。最新的写在最上面。
 #  加一篇论文：复制下面一整段（从 "- id:" 开始到下一个 "- id:" 之前），粘贴到最上面再修改。
 #
-#  id       每篇论文唯一的英文短名（不要重复，不要有空格）
-#  authors  作者按顺序写；和 profile.yml 里 name 相同的名字会自动加粗加下划线
-#           同等贡献在名字后加 *，通讯作者加 #，例如 "Ruochen Liu*"；省略的作者写 "et al."
-#  type     conference | journal | review（审稿中）| preprint
-#  first    一作写 true，否则 false（"First author" 筛选用）
-#  badge    会议标签，如 "Oral"、"Spotlight"、"Under review"；不需要就删掉这一行
-#  badge_style  hot（红色）| quiet（灰色）
-#  meta     灰色小字，例如 "JCR Q1, IF 14.0"；不需要就删掉
-#  image    论文配图路径，例如 "/images/papers/path2st.png"；不写会自动生成示意图
-#  links    按钮，label 是按钮文字
-#  bibtex   竖线 | 下面每行缩进 4 个空格；不需要就删掉
+#  id           每篇论文唯一的英文短名（不要重复，不要有空格）
+#  authors      作者按顺序写；和 profile.yml 里 name 相同的名字会自动加粗加下划线
+#               同等贡献在名字后加 *，通讯作者加 #，例如 "Ruochen Liu*"；省略的作者写 "et al."
+#  venue_short  会议/期刊简称，显示在配图左上角的标签里，例如 "ISBI 2026"
+#  venue        会议/期刊全称，显示在作者下面，例如 "IEEE International Symposium on Biomedical Imaging (ISBI), 2026"
+#               期刊的分区和影响因子直接写在括号里，例如 "Medical Image Analysis (MedIA, JCR Q1, IF 14.0), 2026"
+#  type         conference | journal | review（审稿中）| preprint
+#  first        一作写 true，否则 false（"First author" 筛选用）
+#  badge        写 "Oral" 会显示金色奖杯 + 黄色荧光笔的 Oral（和 News 一样）；不需要就删掉这一行
+#  meta         （可选）跟在会议名后面的灰色小字；一般不用写
+#  image        论文配图路径，例如 "/images/papers/path2st.webp"（png / jpg 也可以），图片放在 images/papers/ 文件夹里；
+#               配图完整显示、不裁剪，鼠标移上去出现放大镜，点击放大；不写会自动生成示意图
+#  image_style  写 logo 就显示成偏正方形的小方块（适合 COSAS 这种 logo 图）；不写就是正常的宽图
+#  links        按钮，label 是按钮文字
+#  abstract     摘要，点 "Abstract" 按钮展开；写法和 bibtex 一样：竖线 | 下面每行缩进 4 个空格；留空 "" 就不显示这个按钮
+#  bibtex       竖线 | 下面每行缩进 4 个空格；不需要就删掉
 #
 #  注意：CVPR 2027 的作者指南规定审稿中的投稿不能列在公开网站上，所以下面两篇先注释掉了，
 #  等结果出来后再把每行前面的 "# " 去掉（或者挂 arXiv 后作为 preprint 列出，但不要写 CVPR）：
@@ -36,14 +41,30 @@
   title: "Path2ST: Hierarchical Cell-Tissue Grounded Cross-Modal Translation for Spatial Transcriptomics"
   url: "https://dl.acm.org/doi/abs/10.1145/3767308.3835757"
   authors: ["Ruochen Liu", "Wei Lou"]
-  venue: "ACM MM 2026"
+  venue_short: "ACM MM 2026"
+  venue: "ACM International Conference on Multimedia (ACM MM), 2026"
   type: conference
   first: true
-  tldr: "Treats pathology as a language, with cells as words and tissue as context, and decodes spatial transcriptomics from routine H&E slides from coarse to fine, improving PCC by 6.6% over the state of the art."
-  image: ""
+  tldr: "For pathology analysis, it formulates pathology image hierarchies and gene expression as a language, analogizing cells to words and tissue to context, as cellular states depend on the tissue microenvironment much like word meanings depend on context. Based on this, it reframes cross-modal pathology-to-gene generation as a language translation task, decoding spatial transcriptomics from routine H&E slides via a coarse-to-fine autoregressive paradigm and improving PCC by 6.6% over the state of the art."
+  image: "/images/papers/path2st.webp"
   links:
     - label: "Paper"
       url: "https://dl.acm.org/doi/abs/10.1145/3767308.3835757"
+  abstract: |
+    Predicting spatial gene expression from hematoxylin and eosin (H&E)-stained images offers a
+    cost-effective alternative to spatial transcriptomics (ST). However, existing methods treat H&E
+    images as generic visual inputs and ignore their intrinsic biological hierarchy, where spatially
+    organized cell types collectively form functional tissue microenvironments that govern local gene
+    expression programs. To bridge this gap, we formulate H&E-to-ST prediction as a cross-modal semantic
+    translation task and propose Path2ST, a hierarchically grounded autoregressive framework featuring
+    three key components: (i) a Hierarchical Cell-Tissue Conditioning mechanism that fuses explicit and
+    implicit cellular features with tissue-level semantic representations to construct hierarchical
+    conditioning signals; (ii) a Scale-Adaptive Autoregressive Generation process over a hierarchical
+    semantic vocabulary, enabling coarse-to-fine, biologically consistent expression synthesis; and
+    (iii) SpectraLoss, a full-spectrum objective that jointly enforces ordinal fidelity, models
+    transcriptional bursts, and aligns semantic structures with cell types. Extensive experiments on
+    three datasets demonstrate state-of-the-art performance, validating that Path2ST generates highly
+    accurate and spatially coherent transcriptomic profiles.
   bibtex: |
     @inproceedings{liu2026path2st,
       title     = {Path2ST: Hierarchical Cell-Tissue Grounded Cross-Modal Translation for Spatial Transcriptomics},
@@ -55,19 +76,38 @@
 - id: instance-graph
   title: "End-to-End Cell Detection via Instance-aware Graph Modeling"
   url: "https://arxiv.org/abs/2609.15354"
-  authors: ["Ruochen Liu", "Yalin Zheng", "Jingxin Liu", "et al."]
+  authors: ["Ruochen Liu", "Yalin Zheng", "Jingxin Liu", "Jianfeng Zhang", "Shoujun Huang", "Dexing Kong", "Haofeng Li", "Wei Lou"]
+  venue_short: "Under review"
   venue: "Under review"
   type: review
   first: true
-  tldr: "A query-based, instance-aware graph models the structural relations between cells beyond visual features, jointly optimizing graph and visual representations for biologically consistent detections."
-  image: ""
+  tldr: "A query-based, instance-aware graph that models structural relations between cells beyond visual features to encode intercellular communication cues, jointly optimizing graph and visual representations for biologically grounded cell detection."
+  image: "/images/papers/instance-graph.webp"
   links:
     - label: "arXiv"
       url: "https://arxiv.org/abs/2609.15354"
+  abstract: |
+    Accurate cell detection and classification are crucial for pathological analysis, directly affecting
+    diagnostic accuracy and treatment planning. To capture complex cellular interactions beyond visual
+    appearance within the tumor microenvironment, several approaches have employed graph neural networks
+    to model spatial and relational patterns among cell nuclei, yielding promising results. However,
+    these methods typically adopt a two-stage paradigm of visual extraction followed by relational
+    modeling, which necessitates separate tuning for each stage, thereby increasing pipeline complexity
+    and hindering end-to-end joint optimization. In this paper, we propose an end-to-end framework for
+    cell detection and classification that jointly models patch-level visual representations and
+    instance-level interactions, which incorporates a dynamic graph construction module and an
+    instance-aware graph network. Specifically, the graph construction module dynamically builds the
+    graph structure using learnable queries derived from patch-level features as cell instance
+    representations, with adjacency defined by integrating feature similarity and spatial distances. The
+    instance-aware graph network performs adaptive instance filtering and feature reorganization,
+    aggregating them over the graph into a topological latent state for a selective state-space
+    transition driven by visual cues, fusing appearance and relational evidence. When evaluated on
+    multiple datasets with different staining protocols for cell and nucleus detection, our method
+    significantly outperforms existing approaches in both detection and classification performance.
   bibtex: |
     @article{liu2026instance,
       title   = {End-to-End Cell Detection via Instance-aware Graph Modeling},
-      author  = {Liu, Ruochen and Zheng, Yalin and Liu, Jingxin and others},
+      author  = {Liu, Ruochen and Zheng, Yalin and Liu, Jingxin and Zhang, Jianfeng and Huang, Shoujun and Kong, Dexing and Li, Haofeng and Lou, Wei},
       journal = {arXiv preprint arXiv:2609.15354},
       year    = {2026}
     }
@@ -76,17 +116,36 @@
   title: "The COSAS 2024 Challenge: Cross-Organ and Cross-Scanner Adenocarcinoma Segmentation for Domain Generalization in Computational Pathology"
   url: "https://www.sciencedirect.com/science/article/pii/S1361841526004597"
   authors: ["Biwen Meng", "Qian Da", "Xi Long", "Jiahao Wang", "Ruochen Liu", "Frauke Wilm", "et al."]
-  venue: "Medical Image Analysis, 2026"
+  venue_short: "MedIA 2026"
+  venue: "Medical Image Analysis (MedIA, JCR Q1, IF 14.0), 2026"
   type: journal
   first: false
-  meta: "JCR Q1, IF 14.0"
-  tldr: "A systematic analysis of all COSAS submissions, showing that generalization depends less on model scale than on architectures and training strategies that address the root causes of domain shift."
-  image: ""
+  tldr: "Systematically analyzes all COSAS challenge submissions, revealing that generalization relies more on architectures and training strategies targeting the root causes of domain shift than on model scale."
+  image: "/images/papers/cosas-2024.webp"
+  image_style: logo
   links:
     - label: "Paper"
       url: "https://www.sciencedirect.com/science/article/pii/S1361841526004597"
     - label: "Challenge"
       url: "https://cosas.grand-challenge.org/organizers/"
+  abstract: |
+    Histopathological assessment remains the gold standard for cancer diagnosis. However, automated
+    histopathology models can be sensitive to domain shifts arising from organ-specific morphological
+    heterogeneity and scanner-associated acquisition variability. To investigate these complementary
+    sources of variation, we established the Cross-Organ and Cross-Scanner Adenocarcinoma Segmentation
+    (COSAS) 2024 Challenge, comprising separate cross-organ and cross-scanner segmentation tasks. The
+    benchmark includes 580 pixel-level annotated histopathology patches spanning six organ sites and six
+    scanner platforms. Thirty international teams submitted valid solutions using a range of
+    convolutional, transformer-based, and hybrid architectures together with different training,
+    augmentation, and inference strategies. Separately, we evaluated conventional segmentation networks
+    and foundation-model-based baselines as organizer-run references. Performance varied substantially
+    across domains and between the two tasks. The relative strengths of the reference models were task
+    dependent, with no model family uniformly strongest across both settings, while the leading
+    challenge submissions achieved competitive performance through different combinations of
+    augmentation, multi-domain training, model design, and inference-time refinement. Overall, COSAS
+    provides a controlled benchmark for studying cross-domain adenocarcinoma segmentation and offers
+    practical insights into the design of AI systems that can better handle the biological and technical
+    variability encountered in diagnostic workflows.
   bibtex: |
     @article{meng2026cosas,
       title   = {The COSAS 2024 Challenge: Cross-Organ and Cross-Scanner Adenocarcinoma Segmentation for Domain Generalization in Computational Pathology},
@@ -98,21 +157,34 @@
 - id: direction-watershed
   title: "Direction-Guided Watershed for Adherent Cell Instance Segmentation"
   url: "https://ieeexplore.ieee.org/document/11515477"
-  authors: ["Ruochen Liu", "Yi Tian", "et al."]
-  venue: "ISBI 2026"
+  authors: ["Ruochen Liu", "Yi Tian", "Yalin Zheng", "Yuxuan Zhao", "Jingxin Liu"]
+  venue_short: "ISBI 2026"
+  venue: "IEEE International Symposium on Biomedical Imaging (ISBI), 2026"
   type: conference
   first: true
   badge: "Oral"
-  badge_style: hot
-  tldr: "Uses gradient-orientation cues in the image to guide boundary and morphology modeling, separating overlapping and adherent cells."
-  image: ""
+  tldr: "Leverages spatial gradient-orientation cues to guide boundary and morphology modeling, effectively separating overlapping and adherent cells."
+  image: "/images/papers/direction-watershed.webp"
   links:
     - label: "Paper"
       url: "https://ieeexplore.ieee.org/document/11515477"
+  abstract: |
+    Accurate segmentation of adherent cells remains a critical challenge in computational pathology.
+    While relation-based modeling excels at pixel-wise prediction, its reliance on watershed
+    post-processing renders it susceptible to noise, potentially leading to over- or under-segmentation
+    in complex adherent regions. To address this, we introduce directional guidance to augment the
+    watershed algorithm via two complementary modules: a Directional Disparity Boundary Discernment
+    (DDBD) module and an Oriented-Attentive Watershed Augmentation (OAWA) module. Together with
+    high-gradient pixel screening, DDBD forms a dual-cue edge screening by assessing directional
+    disparity, effectively discriminating true boundaries from noise. OAWA then accentuates these valid
+    boundaries by weighting the neighborhoods along their dominant gradient directions, guiding the
+    watershed to focus on salient ridges. Extensive experiments on the CytoDArk0 dataset demonstrate
+    state-of-the-art performance across multiple magnifications, improving the accuracy and robustness
+    of adherent cell instance segmentation.
   bibtex: |
     @inproceedings{liu2026direction,
       title     = {Direction-Guided Watershed for Adherent Cell Instance Segmentation},
-      author    = {Liu, Ruochen and Tian, Yi and others},
+      author    = {Liu, Ruochen and Tian, Yi and Zheng, Yalin and Zhao, Yuxuan and Liu, Jingxin},
       booktitle = {Proceedings of the 23rd IEEE International Symposium on Biomedical Imaging (ISBI)},
       year      = {2026}
     }
@@ -120,19 +192,34 @@
 - id: cellmamba
   title: "CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection"
   url: "https://arxiv.org/abs/2512.21803"
-  authors: ["Ruochen Liu", "Yi Tian", "Jiahao Wang", "et al."]
-  venue: "BMVC 2025"
+  authors: ["Ruochen Liu", "Yi Tian", "Jiahao Wang", "Hongbin Liu", "Xianxu Hou", "Jingxin Liu"]
+  venue_short: "BMVC 2025"
+  venue: "British Machine Vision Conference (BMVC), 2025"
   type: conference
   first: true
-  tldr: "A single-stage detector built on a vision-tailored Mamba-2 with a lightweight Triple-Mapping spatial attention, capturing long-range context at linear cost for small, densely packed cells in noisy images."
-  image: ""
+  tldr: "An efficient single-stage detector built on a vision-tailored Mamba-2 and lightweight Triple-Mapping spatial attention to capture long-range context at linear cost while focusing on small, densely packed cells in noisy images."
+  image: "/images/papers/cellmamba.webp"
   links:
     - label: "arXiv"
       url: "https://arxiv.org/abs/2512.21803"
+  abstract: |
+    Cell detection in pathological images presents unique challenges due to densely packed objects,
+    subtle inter-class differences, and severe background clutter. In this paper, we propose CellMamba,
+    a lightweight and accurate one-stage detector tailored for fine-grained biomedical instance
+    detection. Built upon a VSSD backbone, CellMamba integrates CellMamba Blocks, which couple either
+    NC-Mamba or Multi-Head Self-Attention (MSA) with a novel Triple-Mapping Adaptive Coupling (TMAC)
+    module. TMAC enhances spatial discriminability by splitting channels into two parallel branches,
+    equipped with dual idiosyncratic and one consensus attention map, adaptively fused to preserve local
+    sensitivity and global consistency. Furthermore, we design an Adaptive Mamba Head that fuses
+    multi-scale features via learnable weights for robust detection under varying object sizes.
+    Extensive experiments on two public datasets—CoNSeP and CytoDArk0—demonstrate that CellMamba
+    outperforms both CNN-based, Transformer-based, and Mamba-based baselines in accuracy, while
+    significantly reducing model size and inference latency. Our results validate CellMamba as an
+    efficient and effective solution for high-resolution cell detection.
   bibtex: |
     @inproceedings{liu2025cellmamba,
       title     = {CellMamba: Adaptive Mamba for Accurate and Efficient Cell Detection},
-      author    = {Liu, Ruochen and Tian, Yi and Wang, Jiahao and others},
+      author    = {Liu, Ruochen and Tian, Yi and Wang, Jiahao and Liu, Hongbin and Hou, Xianxu and Liu, Jingxin},
       booktitle = {Proceedings of the 36th British Machine Vision Conference (BMVC)},
       year      = {2025}
     }
@@ -140,21 +227,32 @@
 - id: cross-organ-dg
   title: "Advancing cross-organ domain generalization with test-time style transfer and diversity enhancement"
   url: "https://ieeexplore.ieee.org/abstract/document/10981139"
-  authors: ["Biwen Meng", "Xi Long", "Wanrong Yang", "Ruochen Liu", "Yi Tian", "Yalin Zheng", "et al."]
-  venue: "ISBI 2025"
+  authors: ["Biwen Meng", "Xi Long", "Wanrong Yang", "Ruochen Liu", "Yi Tian", "Yalin Zheng", "Jingxin Liu"]
+  venue_short: "ISBI 2025"
+  venue: "IEEE International Symposium on Biomedical Imaging (ISBI), 2025"
   type: conference
   first: false
   badge: "Oral"
-  badge_style: hot
-  tldr: "Test-time style transfer with cross-domain style diversification, adapting foundation models via LoRA for state-of-the-art segmentation on COSAS."
-  image: ""
+  tldr: "Enhances domain generalization in feature space via test-time style transfer and cross-domain style diversification, while adapting foundation models with LoRA to boost representation capacity, achieving state-of-the-art segmentation on the MICCAI COSAS challenge."
+  image: "/images/papers/cross-organ-dg.webp"
   links:
     - label: "Paper"
       url: "https://ieeexplore.ieee.org/abstract/document/10981139"
+  abstract: |
+    Deep learning has made significant progress in addressing challenges in various fields including
+    computational pathology (CPath). However, due to the complexity of the domain shift problem, the
+    performance of existing models will degrade, especially when it comes to multi-domain or
+    cross-domain tasks. In this paper, we propose a Test-time style transfer (T3s) that uses a
+    bidirectional mapping mechanism to project the features of the source and target domains into a
+    unified feature space, enhancing the generalization ability of the model. To further increase the
+    style expression space, we introduce a Cross-domain style diversification module (CSDM) to ensure
+    the orthogonality between style bases. In addition, data augmentation and low-rank adaptation
+    techniques are used to improve feature alignment and sensitivity, enabling the model to adapt to
+    multi-domain inputs effectively. Our method has demonstrated effectiveness on three unseen datasets.
   bibtex: |
     @inproceedings{meng2025advancing,
       title     = {Advancing cross-organ domain generalization with test-time style transfer and diversity enhancement},
-      author    = {Meng, Biwen and Long, Xi and Yang, Wanrong and Liu, Ruochen and Tian, Yi and Zheng, Yalin and others},
+      author    = {Meng, Biwen and Long, Xi and Yang, Wanrong and Liu, Ruochen and Tian, Yi and Zheng, Yalin and Liu, Jingxin},
       booktitle = {Proceedings of the 22nd IEEE International Symposium on Biomedical Imaging (ISBI)},
       year      = {2025}
     }
@@ -162,21 +260,35 @@
 - id: dg-benchmark
   title: "Exploring Domain Generalization in Semantic Segmentation for Digital Histopathology: A Comparative Evaluation of Deep Learning Models"
   url: "https://dl.acm.org/doi/10.1145/3691521.3691537"
-  authors: ["Ruochen Liu", "Hongyan Xiao", "Yuyao Wang", "et al."]
-  venue: "ICBIP 2024"
+  authors: ["Ruochen Liu", "Hongyan Xiao", "Yuyao Wang", "Minghao Zhang", "Biwen Meng", "Xi Long", "Jingxin Liu"]
+  venue_short: "ICBIP 2024"
+  venue: "International Conference on Biomedical Signal and Image Processing (ICBIP), 2024"
   type: conference
   first: true
   badge: "Oral"
-  badge_style: hot
-  tldr: "Benchmarks classic segmentation models on the COSAS domain generalization dataset for digital histopathology."
-  image: ""
+  tldr: "Benchmarks classic segmentation models for the MICCAI COSAS challenge on domain generalization in digital histopathology, providing baseline references, performance analysis, and practical insights for cross-domain segmentation."
+  image: "/images/papers/cosas-2024.webp"
+  image_style: logo
   links:
     - label: "Paper"
       url: "https://dl.acm.org/doi/10.1145/3691521.3691537"
+    - label: "Challenge"
+      url: "https://cosas.grand-challenge.org/organizers/"
+  abstract: |
+    With the rise in clinicopathologic prognosis and the introduction of whole slide imaging scanners,
+    artificial intelligence systems are being suggested to assist pathologists in their decision-making
+    processes. Despite advancements, the variability in digital pathology images, due to different
+    organs, tissue preparation methods, and image acquisition processes, poses significant challenges.
+    This variability, known as domain shift, affects the performance of machine learning models trained
+    on specific datasets. Addressing these challenges, this paper explores domain generalization (DG) in
+    semantic segmentation for digital histopathology images. We systematically evaluate the DG
+    capabilities of six prominent deep learning models across two novel adenocarcinoma segmentation
+    datasets. Our comparative analysis provides insights into the models’ effectiveness in mitigating
+    domain shift, contributing to the advancement of DG in computational pathology.
   bibtex: |
     @inproceedings{liu2024exploring,
       title     = {Exploring Domain Generalization in Semantic Segmentation for Digital Histopathology: A Comparative Evaluation of Deep Learning Models},
-      author    = {Liu, Ruochen and Xiao, Hongyan and Wang, Yuyao and others},
+      author    = {Liu, Ruochen and Xiao, Hongyan and Wang, Yuyao and Zhang, Minghao and Meng, Biwen and Long, Xi and Liu, Jingxin},
       booktitle = {Proceedings of the 9th International Conference on Biomedical Signal and Image Processing (ICBIP)},
       year      = {2024}
     }
