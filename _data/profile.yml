@@ -23,7 +23,7 @@ cv: ""                          # 简历 PDF 上传到 files/ 后写 "/files/CV_
 # 学校名用 ** 包起来会加粗；校徽代号放在 ** 里面，这样校徽和校名不会被换行拆开
 bio:
   - "Hi there! Welcome to my homepage. I am a final-year undergraduate student in [:computer: Computer Science and Electronic Engineering](https://www.liverpool.ac.uk/courses/computer-science-and-electronic-engineering-beng-hons) at the **:liverpool: University of Liverpool**. Before transferring to Liverpool, I studied [:media: Digital Media Technology](https://www.xjtlu.edu.cn/en/study/undergraduate/digital-media-technology) at **:xjtlu: Xi'an Jiaotong-Liverpool University (XJTLU)**."
-  - "I am advised by [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng) at the **:liverpool: University of Liverpool**, [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) at **:xjtlu: XJTLU**, and [Dr. Chenyu You](https://chenyuyou.me/index.html) at **:stonybrook: Stony Brook University**. I also collaborate with [Prof. Wei Lou](https://lewislou.github.io/) at **:cuhksz: The Chinese University of Hong Kong, Shenzhen** (now at **:zjnu: Zhejiang Normal University**)."
+  - "I am advised by [Prof. Yalin Zheng](https://www.liverpool.ac.uk/people/yalin-zheng) at the **:liverpool: University of Liverpool** and [Dr. Jingxin Liu](https://scholar.xjtlu.edu.cn/en/persons/JingxinLiu/) at **:xjtlu: XJTLU**. I also served as a Research Intern at **:stonybrook: Stony Brook University**, advised by [Dr. Chenyu You](https://chenyuyou.me/index.html). Furthermore, I collaborate closely with [Prof. Wei Lou](https://lewislou.github.io/) at **:cuhksz: The Chinese University of Hong Kong, Shenzhen** (now at **:zjnu: Zhejiang Normal University**)."
 
 # 简介里的校徽和图标
 #   code = 在简介里写成 :code: 的代号
