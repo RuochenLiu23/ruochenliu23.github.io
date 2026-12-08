@@ -56,12 +56,9 @@
   title: "End-to-End Cell Detection via Instance-aware Graph Modeling"
   url: "https://arxiv.org/abs/2609.15354"
   authors: ["Ruochen Liu", "Yalin Zheng", "Jingxin Liu", "et al."]
-  venue: "Neurocomputing"
+  venue: "Under review"
   type: review
   first: true
-  badge: "Under review"
-  badge_style: quiet
-  meta: "JCR Q1, IF 6.7"
   tldr: "A query-based, instance-aware graph models the structural relations between cells beyond visual features, jointly optimizing graph and visual representations for biologically consistent detections."
   image: ""
   links:
