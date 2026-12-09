@@ -67,7 +67,7 @@ interests:
       Mining latent cues intrinsic to data for robust and discriminative image and signal representations.
   - title: "Principle-informed Modeling"
     text: >-
-      (1) Grounding representations in domain principles, particularly from biology. (2) Elucidating model
+      (1) Grounding representations in domain principles, particularly from biology.<br>(2) Elucidating model
       mechanisms to guide architectural design. Aiming to enhance performance and interpretability.
   - title: "Multimodal LLMs with Reasoning"
     text: >-
